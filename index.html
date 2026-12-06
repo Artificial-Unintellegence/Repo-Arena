@@ -116,6 +116,42 @@
       padding: 2px 8px;
       border-radius: 12px;
     }
+    .clone-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #0d1117;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      margin-bottom: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .clone-cmd {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .copy-btn {
+      background: #21262d;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.15s;
+    }
+    .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .copy-btn.copied {
+      background: rgba(63, 185, 80, 0.15);
+      border-color: var(--green);
+      color: var(--green);
+    }
     .meta {
       display: flex;
       justify-content: space-between;
@@ -152,10 +188,40 @@
     <div class="tabs" id="categoryTabs"></div>
     <div class="grid" id="repoGrid"></div>
   </div>
-
   <script>
     let allCategories = {};
     let activeCategory = "";
+
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+
+    function buildCloneCmd(fullName) {
+      const sep = String.fromCharCode(58, 47, 47);
+      return "git clone https" + sep + "https://github.com" + fullName + ".git";
+    }
+
+    async function copyClone(btn, cmd) {
+      try {
+        await navigator.clipboard.writeText(cmd);
+      } catch (e) {
+        const tmp = document.createElement("textarea");
+        tmp.value = cmd;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand("copy");
+        document.body.removeChild(tmp);
+      }
+      btn.textContent = "Copied!";
+      btn.classList.add("copied");
+      setTimeout(function() {
+        btn.textContent = "Copy";
+        btn.classList.remove("copied");
+      }, 1800);
+    }
 
     async function init() {
       try {
@@ -163,7 +229,7 @@
         const json = await res.json();
         allCategories = json.categories || json;
         document.getElementById("updatedText").textContent =
-          "Auto-updated every 6 hours • Last sync: " + (json.updated_at || "Recently");
+          "Auto-updated every 6 hours - Last sync: " + (json.updated_at || "Recently");
 
         const keys = Object.keys(allCategories);
         activeCategory = keys[0] || "";
@@ -171,21 +237,20 @@
         populateLanguages();
         renderCards();
       } catch (e) {
-        document.getElementById("repoGrid").innerHTML =
-          '<div class="empty">Run the GitHub Action workflow once to populate trending data.</div>';
+        const grid = document.getElementById("repoGrid");
+        grid.innerHTML = "";
+        grid.appendChild(el("div", "empty", "Run the GitHub Action workflow once to populate trending data."));
       }
     }
 
     function buildTabs(keys) {
       const container = document.getElementById("categoryTabs");
       container.innerHTML = "";
-      keys.forEach((cat) => {
-        const btn = document.createElement("button");
-        btn.className = "tab" + (cat === activeCategory ? " active" : "");
-        btn.textContent = cat;
-        btn.onclick = () => {
+      keys.forEach(function(cat) {
+        const btn = el("button", "tab" + (cat === activeCategory ? " active" : ""), cat);
+        btn.onclick = function() {
           activeCategory = cat;
-          document.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
+          document.querySelectorAll(".tab").forEach(function(t) { t.classList.remove("active"); });
           btn.classList.add("active");
           populateLanguages();
           renderCards();
@@ -196,13 +261,15 @@
 
     function populateLanguages() {
       const repos = allCategories[activeCategory] || [];
-      const langs = new Set(repos.map((r) => r.language).filter(Boolean));
+      const langs = new Set(repos.map(function(r) { return r.language; }).filter(Boolean));
       const select = document.getElementById("langFilter");
-      select.innerHTML = '<option value="ALL">All Languages</option>';
-      Array.from(langs).sort().forEach((l) => {
-        const opt = document.createElement("option");
+      select.innerHTML = "";
+      const allOpt = el("option", "", "All Languages");
+      allOpt.value = "ALL";
+      select.appendChild(allOpt);
+      Array.from(langs).sort().forEach(function(l) {
+        const opt = el("option", "", l);
         opt.value = l;
-        opt.textContent = l;
         select.appendChild(opt);
       });
     }
@@ -211,49 +278,73 @@
       const query = document.getElementById("searchInput").value.toLowerCase();
       const lang = document.getElementById("langFilter").value;
       const sort = document.getElementById("sortBy").value;
-      let repos = [...(allCategories[activeCategory] || [])];
+      let repos = [].concat(allCategories[activeCategory] || []);
 
       if (lang !== "ALL") {
-        repos = repos.filter((r) => r.language === lang);
+        repos = repos.filter(function(r) { return r.language === lang; });
       }
       if (query) {
-        repos = repos.filter((r) =>
-          (r.full_name || "").toLowerCase().includes(query) ||
-          (r.description || "").toLowerCase().includes(query) ||
-          (r.topics || []).some((t) => t.toLowerCase().includes(query))
-        );
+        repos = repos.filter(function(r) {
+          return (r.full_name || "").toLowerCase().includes(query) ||
+            (r.description || "").toLowerCase().includes(query) ||
+            (r.topics || []).some(function(t) { return t.toLowerCase().includes(query); });
+        });
       }
 
-      repos.sort((a, b) => {
+      repos.sort(function(a, b) {
         if (sort === "stars") return b.stargazers_count - a.stargazers_count;
         if (sort === "forks") return b.forks_count - a.forks_count;
         return (b.stars_per_day || 0) - (a.stars_per_day || 0);
       });
 
       const grid = document.getElementById("repoGrid");
+      grid.innerHTML = "";
+
       if (!repos.length) {
-        grid.innerHTML = '<div class="empty">No matching repositories found.</div>';
+        grid.appendChild(el("div", "empty", "No matching repositories found."));
         return;
       }
 
-      grid.innerHTML = repos.map((r) => {
-        const topics = (r.topics || []).slice(0, 4).map((t) => `<span class="topic">${t}</span>`).join("");
-        const delta = r.star_delta > 0 ? ` (+${r.star_delta})` : "";
-        return `
-          <div class="card">
-            <div>
-              <a class="card-title" href="${r.html_url}" target="_blank" rel="noopener">${r.full_name}</a>
-              <p class="card-desc">${r.description || "No description provided."}</p>
-              <div class="topics">${topics}</div>
-            </div>
-            <div class="meta">
-              <span>${r.language || "General"}</span>
-              <span class="badge-vel">⚡ ${r.stars_per_day || 0}/day${delta}</span>
-              <span class="badge-star">⭐ ${r.stargazers_count.toLocaleString()}</span>
-            </div>
-          </div>
-        `;
-      }).join("");
+      repos.forEach(function(r) {
+        const card = el("div", "card");
+        const top = el("div");
+
+        const link = el("a", "card-title", r.full_name);
+        link.href = r.html_url;
+        link.target = "_blank";
+        link.rel = "noopener";
+        top.appendChild(link);
+
+        top.appendChild(el("p", "card-desc", r.description || "No description provided."));
+
+        const topicsWrap = el("div", "topics");
+        (r.topics || []).slice(0, 4).forEach(function(t) {
+          topicsWrap.appendChild(el("span", "topic", t));
+        });
+        top.appendChild(topicsWrap);
+        card.appendChild(top);
+
+        const bottom = el("div");
+        const cloneBar = el("div", "clone-bar");
+        const cmd = buildCloneCmd(r.full_name);
+        const cmdSpan = el("span", "clone-cmd", cmd);
+        cmdSpan.title = cmd;
+        const copyBtn = el("button", "copy-btn", "Copy");
+        copyBtn.onclick = function() { copyClone(copyBtn, cmd); };
+        cloneBar.appendChild(cmdSpan);
+        cloneBar.appendChild(copyBtn);
+        bottom.appendChild(cloneBar);
+
+        const meta = el("div", "meta");
+        const delta = r.star_delta > 0 ? " (+" + r.star_delta + ")" : "";
+        meta.appendChild(el("span", "", r.language || "General"));
+        meta.appendChild(el("span", "badge-vel", (r.stars_per_day || 0) + "/day" + delta));
+        meta.appendChild(el("span", "badge-star", r.stargazers_count.toLocaleString() + " stars"));
+        bottom.appendChild(meta);
+
+        card.appendChild(bottom);
+        grid.appendChild(card);
+      });
     }
 
     document.getElementById("searchInput").addEventListener("input", renderCards);
