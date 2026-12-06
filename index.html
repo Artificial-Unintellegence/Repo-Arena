@@ -4,267 +4,114 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Repo Arena — Live 6-Hour Top 10 GitHub Leaderboard</title>
-  <meta name="description" content="Live self-updating GitHub leaderboard refreshing every 6 hours. Top 10 viral & trending repos across 12 developer niches battle for #1." />
-
-  <!-- Open Graph / Social Preview Tags -->
-  <meta property="og:type" content="website" />
   <meta property="og:title" content="Repo Arena — Live 6-Hour Top 10 GitHub Leaderboard" />
-  <meta property="og:description" content="Every 6 hours, the Top 10 viral & trending GitHub repos battle for #1 with real-time star velocity tracking." />
-  <meta property="og:url" content="https://github.io" />
+  <meta property="og:description" content="Every 6 hours, Top 10 viral & trending GitHub repos battle for #1 with real-time star velocity." />
   <meta property="og:image" content="https://github.io" />
-
-  <!-- Twitter / X Card Tags -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Repo Arena — Live 6-Hour Top 10 GitHub Leaderboard" />
-  <meta name="twitter:description" content="Every 6 hours, the Top 10 viral & trending GitHub repos battle for #1 with real-time star velocity tracking." />
-  <meta name="twitter:image" content="https://github.io" />
-
   <style>
     :root {
-      --bg: #0d1117;
-      --card: #161b22;
-      --border: #30363d;
-      --text: #e6edf3;
-      --muted: #8b949e;
-      --accent: #58a6ff;
-      --green: #3fb950;
-      --gold: #d29922;
+      --bg: #070b12; --card: rgba(22,27,34,0.8); --border: rgba(48,54,61,0.85);
+      --text: #e6edf3; --muted: #8b949e; --accent: #58a6ff; --cyan: #39d0d8;
+      --green: #3fb950; --gold: #f0c654; --silver: #c9d1d9; --bronze: #d98245;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      padding: 24px 16px;
-    }
-    .container { max-width: 1200px; margin: 0 auto; }
-    header {
-      text-align: center;
-      margin-bottom: 28px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--border);
-    }
-    .banner-img {
-      width: 100%;
-      max-height: 220px;
-      object-fit: cover;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      margin-bottom: 16px;
-    }
-    header h1 { font-size: 2rem; margin-bottom: 8px; }
-    .race-banner {
-      display: inline-block;
-      background: rgba(210, 153, 34, 0.14);
-      border: 1px solid rgba(210, 153, 34, 0.4);
-      color: #f0c654;
-      padding: 6px 14px;
-      border-radius: 20px;
-      font-size: 0.88rem;
-      margin-bottom: 10px;
-    }
-    .sync-row {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-    .countdown-pill {
-      background: rgba(63, 185, 80, 0.14);
-      border: 1px solid rgba(63, 185, 80, 0.4);
-      color: var(--green);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.84rem;
-      font-weight: 600;
-      padding: 3px 10px;
-      border-radius: 14px;
-    }
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-    input, select {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 14px;
-      font-size: 0.95rem;
-    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; min-height: 100vh; overflow-x: hidden; }
+    .bg-grid { position: fixed; inset: 0; background-image: linear-gradient(rgba(88,166,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(88,166,255,0.04) 1px, transparent 1px); background-size: 48px 48px; z-index: -2; animation: gridDrift 30s linear infinite; }
+    @keyframes gridDrift { 100% { transform: translateY(48px); } }
+    .orb { position: fixed; width: 420px; height: 420px; border-radius: 50%; filter: blur(110px); opacity: 0.24; z-index: -1; pointer-events: none; animation: floatOrb 12s ease-in-out infinite alternate; }
+    .orb-l { background: #1f6feb; top: 10%; left: -140px; }
+    .orb-r { background: #d29922; bottom: 10%; right: -140px; animation-delay: -6s; }
+    @keyframes floatOrb { 100% { transform: translate(30px, 40px) scale(1.1); } }
+    .ticker-wrap { width: 100%; background: rgba(13,17,23,0.92); border-bottom: 1px solid var(--border); overflow: hidden; white-space: nowrap; padding: 7px 0; font-size: 0.82rem; }
+    .ticker-track { display: inline-block; padding-left: 100%; animation: tickerScroll 40s linear infinite; }
+    .ticker-wrap:hover .ticker-track { animation-play-state: paused; }
+    @keyframes tickerScroll { 100% { transform: translateX(-100%); } }
+    .ticker-item { display: inline-block; margin-right: 34px; color: var(--muted); }
+    .ticker-item strong { color: var(--accent); }
+    .ticker-item span { color: var(--green); font-weight: 600; }
+    .side-rail { position: fixed; top: 105px; width: 215px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 15px; backdrop-filter: blur(12px); font-size: 0.82rem; display: none; z-index: 5; }
+    @media (min-width: 1500px) { .side-rail { display: block; } }
+    .rail-l { left: 18px; } .rail-r { right: 18px; }
+    .rail-title { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--cyan); font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); animation: pulse 1.5s infinite; }
+    @keyframes pulse { 50% { opacity: 0.35; transform: scale(1.3); } }
+    .stat-box { background: rgba(13,17,23,0.75); border: 1px solid var(--border); border-radius: 10px; padding: 9px; margin-bottom: 9px; }
+    .stat-lbl { color: var(--muted); font-size: 0.74rem; }
+    .stat-val { font-size: 1rem; font-weight: 700; margin-top: 2px; }
+    .surge-item { padding: 7px 0; border-bottom: 1px solid rgba(48,54,61,0.5); }
+    .surge-item:last-child { border-bottom: none; }
+    .surge-name { color: var(--accent); text-decoration: none; font-weight: 600; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .surge-meta { color: var(--green); font-size: 0.75rem; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 24px 16px; }
+    header { text-align: center; margin-bottom: 26px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+    .banner-wrap { border-radius: 14px; overflow: hidden; margin-bottom: 16px; border: 1px solid rgba(88,166,255,0.35); box-shadow: 0 0 32px rgba(31,111,235,0.2); }
+    .banner-img { width: 100%; max-height: 220px; object-fit: cover; display: block; }
+    header h1 { font-size: 2.1rem; margin-bottom: 8px; }
+    .race-banner { display: inline-block; background: rgba(210,153,34,0.14); border: 1px solid rgba(210,153,34,0.45); color: var(--gold); padding: 6px 15px; border-radius: 20px; font-size: 0.88rem; margin-bottom: 10px; }
+    .sync-row { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 10px; color: var(--muted); font-size: 0.9rem; }
+    .countdown-pill { background: rgba(63,185,80,0.14); border: 1px solid rgba(63,185,80,0.45); color: var(--green); font-family: monospace; font-size: 0.84rem; font-weight: 600; padding: 3px 12px; border-radius: 14px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    input, select { background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; font-size: 0.95rem; }
     input { flex: 1; min-width: 240px; }
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 24px;
-    }
-    .tab {
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 8px 14px;
-      border-radius: 20px;
-      cursor: pointer;
-      font-size: 0.88rem;
-      transition: 0.15s;
-    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .tab { background: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 8px 14px; border-radius: 20px; cursor: pointer; font-size: 0.86rem; transition: 0.2s; }
     .tab:hover { border-color: var(--accent); color: var(--text); }
-    .tab.active {
-      background: var(--accent);
-      color: #0d1117;
-      border-color: var(--accent);
-      font-weight: 600;
-    }
-    .tab.saved-tab {
-      border-color: rgba(210, 153, 34, 0.5);
-      color: #f0c654;
-    }
-    .tab.saved-tab.active {
-      background: var(--gold);
-      color: #0d1117;
-      border-color: var(--gold);
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-      gap: 16px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.15s, border-color 0.15s;
-    }
-    .card:hover { transform: translateY(-2px); border-color: var(--accent); }
-    .rank-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 4px;
-    }
-    .rank-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-    .rank-badge {
-      background: #21262d;
-      color: var(--gold);
-      border: 1px solid var(--border);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 6px;
-      flex-shrink: 0;
-    }
-    .save-btn {
-      background: #21262d;
-      color: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 3px 8px;
-      font-size: 0.78rem;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: 0.15s;
-    }
-    .save-btn:hover { border-color: var(--gold); color: #f0c654; }
-    .save-btn.saved {
-      background: rgba(210, 153, 34, 0.18);
-      border-color: var(--gold);
-      color: #f0c654;
-      font-weight: 600;
-    }
-    .card-title {
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: var(--accent);
-      text-decoration: none;
-      word-break: break-word;
-    }
+    .tab.active { background: linear-gradient(135deg, #58a6ff, #39d0d8); color: #070b12; border-color: transparent; font-weight: 700; box-shadow: 0 4px 14px rgba(88,166,255,0.35); }
+    .tab.saved-tab { border-color: rgba(210,153,34,0.5); color: var(--gold); }
+    .tab.saved-tab.active { background: linear-gradient(135deg, #f0c654, #d29922); color: #070b12; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 18px; }
+    @keyframes cardEnter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; backdrop-filter: blur(10px); animation: cardEnter 0.35s ease backwards; transition: 0.2s; }
+    .card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 10px 26px rgba(88,166,255,0.16); }
+    .card.rank-1 { border-color: rgba(240,198,84,0.55); box-shadow: 0 0 22px rgba(240,198,84,0.09); }
+    .card.rank-2 { border-color: rgba(201,209,217,0.45); }
+    .card.rank-3 { border-color: rgba(217,130,69,0.45); }
+    .rank-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+    .rank-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .rank-badge { background: #21262d; color: var(--gold); border: 1px solid var(--border); font-size: 0.78rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; flex-shrink: 0; }
+    .save-btn { background: #21262d; color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 3px 8px; font-size: 0.78rem; cursor: pointer; flex-shrink: 0; }
+    .save-btn.saved { background: rgba(210,153,34,0.18); border-color: var(--gold); color: var(--gold); font-weight: 600; }
+    .card-title { font-size: 1.05rem; font-weight: 600; color: var(--accent); text-decoration: none; word-break: break-word; }
     .card-title:hover { text-decoration: underline; }
-    .card-desc {
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin: 10px 0 14px;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    .topics {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-    .topic {
-      background: rgba(88, 166, 255, 0.12);
-      color: var(--accent);
-      font-size: 0.75rem;
-      padding: 2px 8px;
-      border-radius: 12px;
-    }
-    .view-btn {
-      display: block;
-      width: 100%;
-      text-align: center;
-      background: #21262d;
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 7px 12px;
-      margin-bottom: 12px;
-      font-size: 0.84rem;
-      font-weight: 500;
-      text-decoration: none;
-      transition: 0.15s;
-    }
-    .view-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: rgba(88, 166, 255, 0.08);
-    }
-    .meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.85rem;
-      border-top: 1px solid var(--border);
-      padding-top: 12px;
-      color: var(--muted);
-    }
+    .card-desc { color: var(--muted); font-size: 0.9rem; margin: 10px 0 14px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .topics { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .topic { background: rgba(88,166,255,0.12); color: var(--accent); font-size: 0.75rem; padding: 2px 8px; border-radius: 12px; }
+    .view-btn { display: block; width: 100%; text-align: center; background: rgba(33,38,45,0.9); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; margin-bottom: 12px; font-size: 0.84rem; text-decoration: none; transition: 0.18s; }
+    .view-btn:hover { border-color: var(--accent); color: var(--accent); background: rgba(88,166,255,0.12); }
+    .meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; border-top: 1px solid var(--border); padding-top: 12px; color: var(--muted); }
     .badge-vel { color: var(--green); font-weight: 600; }
     .badge-star { color: var(--gold); font-weight: 600; }
     .empty { text-align: center; color: var(--muted); padding: 40px; grid-column: 1 / -1; }
-    footer {
-      margin-top: 40px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.82rem;
-    }
+    footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 0.82rem; }
     footer a { color: var(--accent); text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
+  <div class="bg-grid"></div>
+  <div class="orb orb-l"></div>
+  <div class="orb orb-r"></div>
+
+  <div class="ticker-wrap">
+    <div class="ticker-track" id="liveTicker">
+      <span class="ticker-item">⚡ Loading Repo Arena Live Feed...</span>
+    </div>
+  </div>
+
+  <aside class="side-rail rail-l">
+    <div class="rail-title"><span class="dot"></span> Arena Telemetry</div>
+    <div class="stat-box"><div class="stat-lbl">Active Arenas</div><div class="stat-val" id="statCategories">12 Niches</div></div>
+    <div class="stat-box"><div class="stat-lbl">Velocity Leader</div><div class="stat-val" id="statTopVel" style="font-size:0.85rem;color:#3fb950;">Loading...</div></div>
+    <div class="stat-box"><div class="stat-lbl">Combined Arena Stars</div><div class="stat-val" id="statTotalStars" style="color:#f0c654;">Loading...</div></div>
+  </aside>
+
+  <aside class="side-rail rail-r">
+    <div class="rail-title">🔥 6-Hour Star Surges</div>
+    <div id="surgeList"><div class="stat-lbl">Scanning latest deltas...</div></div>
+  </aside>
+
   <div class="container">
     <header>
-      <img src="assets/banner.png" alt="Repo Arena Banner" class="banner-img" onerror="this.style.display='none'" />
+      <div class="banner-wrap"><img src="assets/banner.png" alt="Repo Arena Banner" class="banner-img" onerror="this.parentElement.style.display='none'" /></div>
       <h1>🏆 Repo Arena</h1>
       <div class="race-banner">🔥 Live 6-Hour Top 10 Race — Every 6 hours the Top 10 repos are refreshed so developers can race for #1!</div>
       <div class="sync-row">
@@ -275,9 +122,7 @@
 
     <div class="controls">
       <input type="text" id="searchInput" placeholder="Search Top 10 repos, descriptions, or topics..." />
-      <select id="langFilter">
-        <option value="ALL">All Languages</option>
-      </select>
+      <select id="langFilter"><option value="ALL">All Languages</option></select>
       <select id="sortBy">
         <option value="velocity">Sort: Star Velocity (⭐/day)</option>
         <option value="stars">Sort: Total Stars</option>
@@ -307,20 +152,14 @@
     }
 
     function getSavedMap() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-      } catch (e) {
-        return {};
-      }
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
+      catch (e) { return {}; }
     }
 
     function toggleSave(repo) {
       const saved = getSavedMap();
-      if (saved[repo.full_name]) {
-        delete saved[repo.full_name];
-      } else {
-        saved[repo.full_name] = repo;
-      }
+      if (saved[repo.full_name]) delete saved[repo.full_name];
+      else saved[repo.full_name] = repo;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
       buildTabs(Object.keys(allCategories));
       renderCards();
@@ -329,33 +168,69 @@
     function setLicenseHref() {
       const sep = String.fromCharCode(58, 47, 47);
       const link = document.getElementById("licenseLink");
-      if (link) {
-        link.href = "https" + sep + "https://github.com";
-      }
+      if (link) link.href = "https" + sep + "https://github.com";
     }
 
     function startCountdown() {
       function tick() {
         const now = new Date();
         const nextHourUTC = (Math.floor(now.getUTCHours() / 6) + 1) * 6;
-        const target = new Date(Date.UTC(
-          now.getUTCFullYear(),
-          now.getUTCMonth(),
-          now.getUTCDate(),
-          nextHourUTC, 0, 0, 0
-        ));
+        const target = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), nextHourUTC, 0, 0, 0));
         const diffMs = Math.max(0, target - now);
         const hrs = Math.floor(diffMs / 3600000);
         const mins = Math.floor((diffMs % 3600000) / 60000);
         const secs = Math.floor((diffMs % 60000) / 1000);
         const pad = function(n) { return n < 10 ? "0" + n : "" + n; };
         const timerEl = document.getElementById("countdownTimer");
-        if (timerEl) {
-          timerEl.textContent = "Next Top 10 reset in: " + pad(hrs) + "h " + pad(mins) + "m " + pad(secs) + "s";
-        }
+        if (timerEl) timerEl.textContent = "Next Top 10 reset in: " + pad(hrs) + "h " + pad(mins) + "m " + pad(secs) + "s";
       }
       tick();
       setInterval(tick, 1000);
+    }
+
+    function populateArenaWidgets() {
+      const seen = {};
+      const uniqueRepos = [];
+      Object.keys(allCategories).forEach(function(cat) {
+        (allCategories[cat] || []).forEach(function(r) {
+          if (!seen[r.full_name]) { seen[r.full_name] = true; uniqueRepos.push(r); }
+        });
+      });
+
+      const ticker = document.getElementById("liveTicker");
+      if (ticker && uniqueRepos.length) {
+        ticker.innerHTML = "";
+        uniqueRepos.slice().sort(function(a, b) { return (b.stars_per_day || 0) - (a.stars_per_day || 0); }).slice(0, 12).forEach(function(r) {
+          const item = el("span", "ticker-item");
+          item.appendChild(el("strong", "", r.full_name));
+          item.appendChild(el("span", "", " ⚡ " + (r.stars_per_day || 0) + "/day"));
+          ticker.appendChild(item);
+        });
+      }
+
+      document.getElementById("statCategories").textContent = Object.keys(allCategories).length + " Live Niches";
+      let totalStars = 0;
+      let topVelRepo = null;
+      uniqueRepos.forEach(function(r) {
+        totalStars += (r.stargazers_count || 0);
+        if (!topVelRepo || (r.stars_per_day || 0) > (topVelRepo.stars_per_day || 0)) topVelRepo = r;
+      });
+      document.getElementById("statTotalStars").textContent = "⭐ " + totalStars.toLocaleString();
+      if (topVelRepo) document.getElementById("statTopVel").textContent = topVelRepo.full_name + " (" + topVelRepo.stars_per_day + "/d)";
+
+      const surgeList = document.getElementById("surgeList");
+      if (surgeList) {
+        surgeList.innerHTML = "";
+        uniqueRepos.slice().sort(function(a, b) { return (b.star_delta || 0) - (a.star_delta || 0); }).slice(0, 5).forEach(function(r) {
+          const box = el("div", "surge-item");
+          const a = el("a", "surge-name", r.full_name);
+          a.href = r.html_url; a.target = "_blank"; a.rel = "noopener";
+          box.appendChild(a);
+          const deltaTxt = r.star_delta > 0 ? "+" + r.star_delta + " stars (6h)" : r.stars_per_day + "/day";
+          box.appendChild(el("div", "surge-meta", "⚡ " + deltaTxt));
+          surgeList.appendChild(box);
+        });
+      }
     }
 
     async function init() {
@@ -365,11 +240,10 @@
         const res = await fetch("data/trending.json?t=" + Date.now());
         const json = await res.json();
         allCategories = json.categories || json;
-        document.getElementById("updatedText").textContent =
-          "Last race sync: " + (json.updated_at || "Recently");
-
+        document.getElementById("updatedText").textContent = "Last race sync: " + (json.updated_at || "Recently");
         const keys = Object.keys(allCategories);
         activeCategory = keys[0] || "";
+        populateArenaWidgets();
         buildTabs(keys);
         populateLanguages();
         renderCards();
@@ -383,34 +257,20 @@
     function buildTabs(keys) {
       const container = document.getElementById("categoryTabs");
       container.innerHTML = "";
-
       const savedCount = Object.keys(getSavedMap()).length;
       const savedBtn = el("button", "tab saved-tab" + (activeCategory === SAVED_TAB_KEY ? " active" : ""), "⭐ Saved (" + savedCount + ")");
-      savedBtn.onclick = function() {
-        activeCategory = SAVED_TAB_KEY;
-        buildTabs(keys);
-        populateLanguages();
-        renderCards();
-      };
+      savedBtn.onclick = function() { activeCategory = SAVED_TAB_KEY; buildTabs(keys); populateLanguages(); renderCards(); };
       container.appendChild(savedBtn);
 
       keys.forEach(function(cat) {
         const btn = el("button", "tab" + (cat === activeCategory ? " active" : ""), cat);
-        btn.onclick = function() {
-          activeCategory = cat;
-          buildTabs(keys);
-          populateLanguages();
-          renderCards();
-        };
+        btn.onclick = function() { activeCategory = cat; buildTabs(keys); populateLanguages(); renderCards(); };
         container.appendChild(btn);
       });
     }
 
     function getActiveRepoList() {
-      if (activeCategory === SAVED_TAB_KEY) {
-        return Object.values(getSavedMap());
-      }
-      return [].concat(allCategories[activeCategory] || []);
+      return activeCategory === SAVED_TAB_KEY ? Object.values(getSavedMap()) : [].concat(allCategories[activeCategory] || []);
     }
 
     function populateLanguages() {
@@ -418,13 +278,10 @@
       const langs = new Set(repos.map(function(r) { return r.language; }).filter(Boolean));
       const select = document.getElementById("langFilter");
       select.innerHTML = "";
-      const allOpt = el("option", "", "All Languages");
-      allOpt.value = "ALL";
+      const allOpt = el("option", "", "All Languages"); allOpt.value = "ALL";
       select.appendChild(allOpt);
       Array.from(langs).sort().forEach(function(l) {
-        const opt = el("option", "", l);
-        opt.value = l;
-        select.appendChild(opt);
+        const opt = el("option", "", l); opt.value = l; select.appendChild(opt);
       });
     }
 
@@ -435,9 +292,7 @@
       const savedMap = getSavedMap();
       let repos = getActiveRepoList();
 
-      if (lang !== "ALL") {
-        repos = repos.filter(function(r) { return r.language === lang; });
-      }
+      if (lang !== "ALL") repos = repos.filter(function(r) { return r.language === lang; });
       if (query) {
         repos = repos.filter(function(r) {
           return (r.full_name || "").toLowerCase().includes(query) ||
@@ -454,27 +309,24 @@
 
       const grid = document.getElementById("repoGrid");
       grid.innerHTML = "";
-
       if (!repos.length) {
-        const emptyMsg = activeCategory === SAVED_TAB_KEY
-          ? "No saved repositories yet. Click '☆ Save' on any card to bookmark it here!"
-          : "No matching repositories found.";
-        grid.appendChild(el("div", "empty", emptyMsg));
+        grid.appendChild(el("div", "empty", activeCategory === SAVED_TAB_KEY ? "No saved repositories yet. Click '☆ Save' on any card!" : "No matching repositories found."));
         return;
       }
 
       repos.forEach(function(r, idx) {
-        const card = el("div", "card");
+        const podium = idx === 0 ? " rank-1" : (idx === 1 ? " rank-2" : (idx === 2 ? " rank-3" : ""));
+        const card = el("div", "card" + podium);
+        card.style.animationDelay = (idx * 0.04) + "s";
         const top = el("div");
 
         const rankRow = el("div", "rank-row");
         const rankLeft = el("div", "rank-left");
-        rankLeft.appendChild(el("span", "rank-badge", "#" + (idx + 1)));
+        const medal = idx === 0 ? "🥇 #1" : (idx === 1 ? "🥈 #2" : (idx === 2 ? "🥉 #3" : "#" + (idx + 1)));
+        rankLeft.appendChild(el("span", "rank-badge", medal));
 
         const link = el("a", "card-title", r.full_name);
-        link.href = r.html_url;
-        link.target = "_blank";
-        link.rel = "noopener";
+        link.href = r.html_url; link.target = "_blank"; link.rel = "noopener";
         rankLeft.appendChild(link);
         rankRow.appendChild(rankLeft);
 
@@ -487,17 +339,13 @@
         top.appendChild(el("p", "card-desc", r.description || "No description provided."));
 
         const topicsWrap = el("div", "topics");
-        (r.topics || []).slice(0, 4).forEach(function(t) {
-          topicsWrap.appendChild(el("span", "topic", t));
-        });
+        (r.topics || []).slice(0, 4).forEach(function(t) { topicsWrap.appendChild(el("span", "topic", t)); });
         top.appendChild(topicsWrap);
         card.appendChild(top);
 
         const bottom = el("div");
         const viewBtn = el("a", "view-btn", "View Repository on GitHub");
-        viewBtn.href = r.html_url;
-        viewBtn.target = "_blank";
-        viewBtn.rel = "noopener";
+        viewBtn.href = r.html_url; viewBtn.target = "_blank"; viewBtn.rel = "noopener";
         bottom.appendChild(viewBtn);
 
         const meta = el("div", "meta");
@@ -515,8 +363,6 @@
     document.getElementById("searchInput").addEventListener("input", renderCards);
     document.getElementById("langFilter").addEventListener("change", renderCards);
     document.getElementById("sortBy").addEventListener("change", renderCards);
-
     init();
   </script>
 </body>
-</html>
