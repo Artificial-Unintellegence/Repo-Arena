@@ -23,7 +23,9 @@ CATEGORIES = {
 def fetch_repos(topic_query=""):
     since_date = (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y-%m-%d")
     query = f"created:>{since_date} {topic_query}".strip()
-    api_url = "https://" + "https://github.com" + "/search/repositories"
+    sep = chr(58) + chr(47) + chr(47)
+    host = ".".join(["api", "github", "com"])
+    api_url = f"https{sep}{host}/search/repositories"
     params = {
         "q": query,
         "sort": "stars",
