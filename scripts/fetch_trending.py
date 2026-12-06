@@ -123,6 +123,11 @@ def generate_readme(all_data, updated_at):
             lines.append(f"| {idx} | [**{name}**]({url}) | `{lang}` | {stars} | {vel} | {desc} |")
         lines.append("\n")
 
+    lines.append("---\n")
+    lines.append("## 🔒 License & Copyright\n")
+    lines.append("**Copyright © 2026 Artificial-Unintellegence. All Rights Reserved.**\n")
+    lines.append("Unauthorized copying, modification, redistribution, or reuse of this repository's code, design, or assets is strictly prohibited. See [`LICENSE`](LICENSE) for full terms.\n")
+
     with open("README.md", "w", encoding="utf-8") as f:
         f.write("\n".join(lines))
 
