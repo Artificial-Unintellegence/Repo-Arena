@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trending GitHub Marketplace</title>
+  <title>Trending GitHub Marketplace — Top 10 Live Race</title>
   <style>
     :root {
       --bg: #0d1117;
@@ -30,8 +30,18 @@
       padding-bottom: 20px;
       border-bottom: 1px solid var(--border);
     }
-    header h1 { font-size: 2rem; margin-bottom: 6px; }
-    header p { color: var(--muted); font-size: 0.95rem; }
+    header h1 { font-size: 2rem; margin-bottom: 8px; }
+    .race-banner {
+      display: inline-block;
+      background: rgba(210, 153, 34, 0.14);
+      border: 1px solid rgba(210, 153, 34, 0.4);
+      color: #f0c654;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.88rem;
+      margin-bottom: 8px;
+    }
+    header p { color: var(--muted); font-size: 0.92rem; }
     .controls {
       display: flex;
       flex-wrap: wrap;
@@ -86,6 +96,21 @@
       transition: transform 0.15s, border-color 0.15s;
     }
     .card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .rank-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .rank-badge {
+      background: #21262d;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
     .card-title {
       font-size: 1.05rem;
       font-weight: 600;
@@ -170,11 +195,12 @@
   <div class="container">
     <header>
       <h1>🔥 Trending GitHub Marketplace</h1>
-      <p id="updatedText">Loading live trending repositories...</p>
+      <div class="race-banner">🏆 Live 6-Hour Top 10 Race — Every 6 hours the Top 10 repos are refreshed so developers can race for #1!</div>
+      <p id="updatedText">Loading live Top 10 leaderboard...</p>
     </header>
 
     <div class="controls">
-      <input type="text" id="searchInput" placeholder="Search repos, descriptions, or topics..." />
+      <input type="text" id="searchInput" placeholder="Search Top 10 repos, descriptions, or topics..." />
       <select id="langFilter">
         <option value="ALL">All Languages</option>
       </select>
@@ -201,7 +227,7 @@
 
     function buildCloneCmd(fullName) {
       const sep = String.fromCharCode(58, 47, 47);
-      return "git clone https" + sep + "https://github.com" + fullName + ".git";
+      return "git clone https" + sep + "github.com/" + fullName + ".git";
     }
 
     async function copyClone(btn, cmd) {
@@ -229,7 +255,7 @@
         const json = await res.json();
         allCategories = json.categories || json;
         document.getElementById("updatedText").textContent =
-          "Auto-updated every 6 hours - Last sync: " + (json.updated_at || "Recently");
+          "Top 10 updated every 6 hours • Last race sync: " + (json.updated_at || "Recently");
 
         const keys = Object.keys(allCategories);
         activeCategory = keys[0] || "";
@@ -305,15 +331,19 @@
         return;
       }
 
-      repos.forEach(function(r) {
+      repos.forEach(function(r, idx) {
         const card = el("div", "card");
         const top = el("div");
+
+        const rankRow = el("div", "rank-row");
+        rankRow.appendChild(el("span", "rank-badge", "#" + (idx + 1)));
 
         const link = el("a", "card-title", r.full_name);
         link.href = r.html_url;
         link.target = "_blank";
         link.rel = "noopener";
-        top.appendChild(link);
+        rankRow.appendChild(link);
+        top.appendChild(rankRow);
 
         top.appendChild(el("p", "card-desc", r.description || "No description provided."));
 
