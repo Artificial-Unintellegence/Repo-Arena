@@ -4,6 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Repo Arena — Live 6-Hour Top 10 GitHub Leaderboard</title>
+  <meta name="description" content="Live self-updating GitHub leaderboard refreshing every 6 hours. Top 10 viral & trending repos across AI, Local LLMs, Security, CLI, and Self-Hosted battle for #1." />
+
+  <!-- Open Graph / Social Preview Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Repo Arena — Live 6-Hour Top 10 GitHub Leaderboard" />
+  <meta property="og:description" content="Every 6 hours, the Top 10 viral & trending GitHub repos battle for #1 with real-time star velocity tracking." />
+  <meta property="og:url" content="https://github.io" />
+  <meta property="og:image" content="https://github.io" />
+
+  <!-- Twitter / X Card Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Repo Arena — Live 6-Hour Top 10 GitHub Leaderboard" />
+  <meta name="twitter:description" content="Every 6 hours, the Top 10 viral & trending GitHub repos battle for #1 with real-time star velocity tracking." />
+  <meta name="twitter:image" content="https://github.io" />
+
   <style>
     :root {
       --bg: #0d1117;
@@ -47,9 +62,27 @@
       padding: 6px 14px;
       border-radius: 20px;
       font-size: 0.88rem;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
-    header p { color: var(--muted); font-size: 0.92rem; }
+    .sync-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .countdown-pill {
+      background: rgba(63, 185, 80, 0.14);
+      border: 1px solid rgba(63, 185, 80, 0.4);
+      color: var(--green);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 14px;
+    }
     .controls {
       display: flex;
       flex-wrap: wrap;
@@ -199,7 +232,10 @@
       <img src="assets/banner.png" alt="Repo Arena Banner" class="banner-img" onerror="this.style.display='none'" />
       <h1>🏆 Repo Arena</h1>
       <div class="race-banner">🔥 Live 6-Hour Top 10 Race — Every 6 hours the Top 10 repos are refreshed so developers can race for #1!</div>
-      <p id="updatedText">Loading live Top 10 leaderboard...</p>
+      <div class="sync-row">
+        <span id="updatedText">Loading live Top 10 leaderboard...</span>
+        <span class="countdown-pill" id="countdownTimer">Next reset in: --h --m --s</span>
+      </div>
     </header>
 
     <div class="controls">
@@ -241,14 +277,39 @@
       }
     }
 
+    function startCountdown() {
+      function tick() {
+        const now = new Date();
+        const nextHourUTC = (Math.floor(now.getUTCHours() / 6) + 1) * 6;
+        const target = new Date(Date.UTC(
+          now.getUTCFullYear(),
+          now.getUTCMonth(),
+          now.getUTCDate(),
+          nextHourUTC, 0, 0, 0
+        ));
+        const diffMs = Math.max(0, target - now);
+        const hrs = Math.floor(diffMs / 3600000);
+        const mins = Math.floor((diffMs % 3600000) / 60000);
+        const secs = Math.floor((diffMs % 60000) / 1000);
+        const pad = function(n) { return n < 10 ? "0" + n : "" + n; };
+        const timerEl = document.getElementById("countdownTimer");
+        if (timerEl) {
+          timerEl.textContent = "Next Top 10 reset in: " + pad(hrs) + "h " + pad(mins) + "m " + pad(secs) + "s";
+        }
+      }
+      tick();
+      setInterval(tick, 1000);
+    }
+
     async function init() {
       setLicenseHref();
+      startCountdown();
       try {
         const res = await fetch("data/trending.json?t=" + Date.now());
         const json = await res.json();
         allCategories = json.categories || json;
         document.getElementById("updatedText").textContent =
-          "Top 10 updated every 6 hours - Last race sync: " + (json.updated_at || "Recently");
+          "Last race sync: " + (json.updated_at || "Recently");
 
         const keys = Object.keys(allCategories);
         activeCategory = keys[0] || "";
