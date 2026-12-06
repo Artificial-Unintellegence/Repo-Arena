@@ -30,6 +30,14 @@
       padding-bottom: 20px;
       border-bottom: 1px solid var(--border);
     }
+    .banner-img {
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
     header h1 { font-size: 2rem; margin-bottom: 8px; }
     .race-banner {
       display: inline-block;
@@ -194,9 +202,9 @@
 <body>
   <div class="container">
     <header>
-      2. 
-	<h1>🏆 Repo Arena</h1>
-      <div class="race-banner">🏆 Live 6-Hour Top 10 Race — Every 6 hours the Top 10 repos are refreshed so developers can race for #1!</div>
+      <img src="assets/banner.png" alt="Repo Arena Banner" class="banner-img" onerror="this.style.display='none'" />
+      <h1>🏆 Repo Arena</h1>
+      <div class="race-banner">🔥 Live 6-Hour Top 10 Race — Every 6 hours the Top 10 repos are refreshed so developers can race for #1!</div>
       <p id="updatedText">Loading live Top 10 leaderboard...</p>
     </header>
 
@@ -256,7 +264,7 @@
         const json = await res.json();
         allCategories = json.categories || json;
         document.getElementById("updatedText").textContent =
-          "Top 10 updated every 6 hours • Last race sync: " + (json.updated_at || "Recently");
+          "Top 10 updated every 6 hours - Last race sync: " + (json.updated_at || "Recently");
 
         const keys = Object.keys(allCategories);
         activeCategory = keys[0] || "";
