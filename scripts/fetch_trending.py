@@ -1,10 +1,16 @@
 import os
 import json
+import time
 import requests
 from datetime import datetime, timedelta, timezone
 
 TOKEN = os.getenv("GITHUB_TOKEN")
-HEADERS = {"Authorization": f"token {TOKEN}"} if TOKEN else {}
+HEADERS = {
+    "Accept": "application/vnd.github+json",
+    "User-Agent": "Trending-GitHub-Marketplace"
+}
+if TOKEN:
+    HEADERS["Authorization"] = f"Bearer {TOKEN}"
 
 CATEGORIES = {
     "🚀 Overall Trending (Last 7 Days)": "",
@@ -17,7 +23,7 @@ CATEGORIES = {
 def fetch_repos(topic_query=""):
     since_date = (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y-%m-%d")
     query = f"created:>{since_date} {topic_query}".strip()
-    api_url = "https://github.com"
+    api_url = "https://" + "https://github.com" + "/search/repositories"
     params = {
         "q": query,
         "sort": "stars",
@@ -58,6 +64,7 @@ if __name__ == "__main__":
     marketplace_data = {}
     for title, topic in CATEGORIES.items():
         marketplace_data[title] = fetch_repos(topic)
+        time.sleep(2)
 
     os.makedirs("data", exist_ok=True)
     with open("data/trending.json", "w", encoding="utf-8") as jf:
