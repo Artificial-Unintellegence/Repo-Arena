@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Repo Arena — Live 6-Hour Top 10 GitHub Leaderboard</title>
-  <meta name="description" content="Live self-updating GitHub leaderboard refreshing every 6 hours. Top 10 viral & trending repos across AI, Local LLMs, Security, CLI, and Self-Hosted battle for #1." />
+  <meta name="description" content="Live self-updating GitHub leaderboard refreshing every 6 hours. Top 10 viral & trending repos across 12 developer niches battle for #1." />
 
   <!-- Open Graph / Social Preview Tags -->
   <meta property="og:type" content="website" />
@@ -121,6 +121,15 @@
       border-color: var(--accent);
       font-weight: 600;
     }
+    .tab.saved-tab {
+      border-color: rgba(210, 153, 34, 0.5);
+      color: #f0c654;
+    }
+    .tab.saved-tab.active {
+      background: var(--gold);
+      color: #0d1117;
+      border-color: var(--gold);
+    }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
@@ -140,8 +149,15 @@
     .rank-row {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 8px;
       margin-bottom: 4px;
+    }
+    .rank-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
     }
     .rank-badge {
       background: #21262d;
@@ -151,6 +167,25 @@
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 6px;
+      flex-shrink: 0;
+    }
+    .save-btn {
+      background: #21262d;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: 0.15s;
+    }
+    .save-btn:hover { border-color: var(--gold); color: #f0c654; }
+    .save-btn.saved {
+      background: rgba(210, 153, 34, 0.18);
+      border-color: var(--gold);
+      color: #f0c654;
+      font-weight: 600;
     }
     .card-title {
       font-size: 1.05rem;
@@ -213,7 +248,7 @@
     }
     .badge-vel { color: var(--green); font-weight: 600; }
     .badge-star { color: var(--gold); font-weight: 600; }
-    .empty { text-align: center; color: var(--muted); padding: 40px; }
+    .empty { text-align: center; color: var(--muted); padding: 40px; grid-column: 1 / -1; }
     footer {
       margin-top: 40px;
       padding-top: 20px;
@@ -259,6 +294,8 @@
     </footer>
   </div>
   <script>
+    const SAVED_TAB_KEY = "__SAVED__";
+    const STORAGE_KEY = "repo_arena_saved_v1";
     let allCategories = {};
     let activeCategory = "";
 
@@ -267,6 +304,26 @@
       if (className) node.className = className;
       if (text !== undefined) node.textContent = text;
       return node;
+    }
+
+    function getSavedMap() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function toggleSave(repo) {
+      const saved = getSavedMap();
+      if (saved[repo.full_name]) {
+        delete saved[repo.full_name];
+      } else {
+        saved[repo.full_name] = repo;
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+      buildTabs(Object.keys(allCategories));
+      renderCards();
     }
 
     function setLicenseHref() {
@@ -326,12 +383,22 @@
     function buildTabs(keys) {
       const container = document.getElementById("categoryTabs");
       container.innerHTML = "";
+
+      const savedCount = Object.keys(getSavedMap()).length;
+      const savedBtn = el("button", "tab saved-tab" + (activeCategory === SAVED_TAB_KEY ? " active" : ""), "⭐ Saved (" + savedCount + ")");
+      savedBtn.onclick = function() {
+        activeCategory = SAVED_TAB_KEY;
+        buildTabs(keys);
+        populateLanguages();
+        renderCards();
+      };
+      container.appendChild(savedBtn);
+
       keys.forEach(function(cat) {
         const btn = el("button", "tab" + (cat === activeCategory ? " active" : ""), cat);
         btn.onclick = function() {
           activeCategory = cat;
-          document.querySelectorAll(".tab").forEach(function(t) { t.classList.remove("active"); });
-          btn.classList.add("active");
+          buildTabs(keys);
           populateLanguages();
           renderCards();
         };
@@ -339,8 +406,15 @@
       });
     }
 
+    function getActiveRepoList() {
+      if (activeCategory === SAVED_TAB_KEY) {
+        return Object.values(getSavedMap());
+      }
+      return [].concat(allCategories[activeCategory] || []);
+    }
+
     function populateLanguages() {
-      const repos = allCategories[activeCategory] || [];
+      const repos = getActiveRepoList();
       const langs = new Set(repos.map(function(r) { return r.language; }).filter(Boolean));
       const select = document.getElementById("langFilter");
       select.innerHTML = "";
@@ -358,7 +432,8 @@
       const query = document.getElementById("searchInput").value.toLowerCase();
       const lang = document.getElementById("langFilter").value;
       const sort = document.getElementById("sortBy").value;
-      let repos = [].concat(allCategories[activeCategory] || []);
+      const savedMap = getSavedMap();
+      let repos = getActiveRepoList();
 
       if (lang !== "ALL") {
         repos = repos.filter(function(r) { return r.language === lang; });
@@ -381,7 +456,10 @@
       grid.innerHTML = "";
 
       if (!repos.length) {
-        grid.appendChild(el("div", "empty", "No matching repositories found."));
+        const emptyMsg = activeCategory === SAVED_TAB_KEY
+          ? "No saved repositories yet. Click '☆ Save' on any card to bookmark it here!"
+          : "No matching repositories found.";
+        grid.appendChild(el("div", "empty", emptyMsg));
         return;
       }
 
@@ -390,15 +468,22 @@
         const top = el("div");
 
         const rankRow = el("div", "rank-row");
-        rankRow.appendChild(el("span", "rank-badge", "#" + (idx + 1)));
+        const rankLeft = el("div", "rank-left");
+        rankLeft.appendChild(el("span", "rank-badge", "#" + (idx + 1)));
 
         const link = el("a", "card-title", r.full_name);
         link.href = r.html_url;
         link.target = "_blank";
         link.rel = "noopener";
-        rankRow.appendChild(link);
-        top.appendChild(rankRow);
+        rankLeft.appendChild(link);
+        rankRow.appendChild(rankLeft);
 
+        const isSaved = Boolean(savedMap[r.full_name]);
+        const saveBtn = el("button", "save-btn" + (isSaved ? " saved" : ""), isSaved ? "★ Saved" : "☆ Save");
+        saveBtn.onclick = function() { toggleSave(r); };
+        rankRow.appendChild(saveBtn);
+
+        top.appendChild(rankRow);
         top.appendChild(el("p", "card-desc", r.description || "No description provided."));
 
         const topicsWrap = el("div", "topics");
