@@ -12,64 +12,131 @@ HEADERS = {
 if TOKEN:
     HEADERS["Authorization"] = f"Bearer {TOKEN}"
 
+# Custom Marketplace Categories: (Query Mode, Extra Filter)
+# "viral" = older/existing repos with recent push activity & high star velocity
+# "new"   = newly created repos in the last 7 days
 CATEGORIES = {
-    "🚀 Overall Trending (Last 7 Days)": "",
-    "🤖 Artificial Intelligence & Agents": "topic:ai",
-    "🛡️ Cybersecurity & Privacy": "topic:security",
-    "🛠️ Developer Tools & CLI": "topic:cli",
-    "🏠 Self-Hosted Apps": "topic:self-hosted"
+    "⚡ Viral Breakout (Surging Existing Repos)": ("viral", "stars:>500"),
+    "🚀 Hot New Releases (Created Last 7 Days)": ("new", ""),
+    "🤖 AI, Agents & Automation": ("viral", "topic:ai stars:>200"),
+    "🧠 Local LLMs & Open-Source Models": ("viral", "topic:llm stars:>100"),
+    "🛡️ Cybersecurity & Privacy": ("viral", "topic:security stars:>200"),
+    "🛠️ Developer Tools & CLI": ("viral", "topic:cli stars:>200"),
+    "🏠 Self-Hosted Apps": ("viral", "topic:self-hosted stars:>300"),
+    "🌐 Web & Full-Stack Frameworks": ("viral", "topic:web stars:>300")
 }
 
-def fetch_repos(topic_query=""):
-    since_date = (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y-%m-%d")
-    query = f"created:>{since_date} {topic_query}".strip()
+def load_previous_stars():
+    prev_map = {}
+    if os.path.exists("data/trending.json"):
+        try:
+            with open("data/trending.json", "r", encoding="utf-8") as f:
+                old_data = json.load(f)
+            sections = old_data.get("categories", old_data) if isinstance(old_data, dict) else {}
+            for repos in sections.values():
+                if isinstance(repos, list):
+                    for r in repos:
+                        if "full_name" in r and "stargazers_count" in r:
+                            prev_map[r["full_name"]] = r["stargazers_count"]
+        except Exception:
+            pass
+    return prev_map
+
+def compute_velocity(repo, prev_stars):
+    now = datetime.now(timezone.utc)
+    created = datetime.strptime(repo["created_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    age_days = max((now - created).total_seconds() / 86400.0, 1.0)
+    stars = repo["stargazers_count"]
+    stars_per_day = round(stars / age_days, 1)
+
+    name = repo["full_name"]
+    delta = stars - prev_stars[name] if name in prev_stars else 0
+    return stars_per_day, delta, int(age_days)
+
+def fetch_repos(mode, extra_filter, prev_stars):
+    now = datetime.now(timezone.utc)
+    if mode == "new":
+        since = (now - timedelta(days=7)).strftime("%Y-%m-%d")
+        query = f"created:>{since} {extra_filter}".strip()
+        sort_by = "stars"
+        per_page = 12
+    else:
+        pushed_since = (now - timedelta(days=3)).strftime("%Y-%m-%d")
+        query = f"pushed:>{pushed_since} {extra_filter}".strip()
+        sort_by = "updated"
+        per_page = 35
+
     sep = chr(58) + chr(47) + chr(47)
     host = ".".join(["api", "github", "com"])
     api_url = f"https{sep}{host}/search/repositories"
+
     params = {
         "q": query,
-        "sort": "stars",
+        "sort": sort_by,
         "order": "desc",
-        "per_page": 10
+        "per_page": per_page
     }
     resp = requests.get(api_url, headers=HEADERS, params=params, timeout=15)
     resp.raise_for_status()
-    return resp.json().get("items", [])
+    items = resp.json().get("items", [])
 
-def generate_readme(all_data):
-    now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    enriched = []
+    for r in items:
+        vel, delta, age_days = compute_velocity(r, prev_stars)
+        r["stars_per_day"] = vel
+        r["star_delta"] = delta
+        r["age_days"] = age_days
+        # Viral score blends recent star delta + daily star velocity
+        r["viral_score"] = round((delta * 10) + vel, 2)
+        enriched.append(r)
+
+    if mode == "viral":
+        enriched.sort(key=lambda x: x["viral_score"], reverse=True)
+
+    return enriched[:10]
+
+def generate_readme(all_data, updated_at):
     lines = [
         "# 🔥 Trending GitHub Marketplace",
-        f"> Automatically updated every 6 hours • Last updated: **{now}**\n",
-        "Discover the fastest-growing open-source projects, AI tools, and self-hosted apps across GitHub.\n"
+        f"> Auto-updated every 6 hours • Last updated: **{updated_at}**\n",
+        "Discover viral open-source breakouts, high-velocity new releases, AI agents, and self-hosted apps across GitHub.\n"
     ]
 
     for category, repos in all_data.items():
         lines.append(f"## {category}\n")
-        lines.append("| Rank | Repository | Language | Stars | Description |")
-        lines.append("| :--- | :--- | :--- | :--- | :--- |")
+        lines.append("| Rank | Repository | Language | Total Stars | Velocity | Description |")
+        lines.append("| :--- | :--- | :--- | :--- | :--- | :--- |")
         for idx, repo in enumerate(repos, start=1):
             name = repo["full_name"]
             url = repo["html_url"]
             stars = f"⭐ {repo['stargazers_count']:,}"
+            delta_str = f" (+{repo['star_delta']})" if repo.get("star_delta", 0) > 0 else ""
+            vel = f"⚡ {repo['stars_per_day']}/day{delta_str}"
             lang = repo["language"] or "General"
             desc = (repo["description"] or "No description provided.").replace("|", "-").replace("\n", " ").strip()
-            if len(desc) > 95:
-                desc = desc[:92] + "..."
-            lines.append(f"| {idx} | [**{name}**]({url}) | `{lang}` | {stars} | {desc} |")
+            if len(desc) > 85:
+                desc = desc[:82] + "..."
+            lines.append(f"| {idx} | [**{name}**]({url}) | `{lang}` | {stars} | {vel} | {desc} |")
         lines.append("\n")
 
     with open("README.md", "w", encoding="utf-8") as f:
         f.write("\n".join(lines))
 
 if __name__ == "__main__":
+    prev_stars = load_previous_stars()
+    updated_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     marketplace_data = {}
-    for title, topic in CATEGORIES.items():
-        marketplace_data[title] = fetch_repos(topic)
-        time.sleep(2)
+
+    for title, (mode, extra_filter) in CATEGORIES.items():
+        marketplace_data[title] = fetch_repos(mode, extra_filter, prev_stars)
+        time.sleep(2.5)
 
     os.makedirs("data", exist_ok=True)
+    payload = {
+        "updated_at": updated_at,
+        "categories": marketplace_data
+    }
     with open("data/trending.json", "w", encoding="utf-8") as jf:
-        json.dump(marketplace_data, jf, indent=2)
+        json.dump(payload, jf, indent=2)
 
-    generate_readme(marketplace_data)
+    generate_readme(marketplace_data, updated_at)
