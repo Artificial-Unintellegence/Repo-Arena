@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trending GitHub Marketplace</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --green: #3fb950;
+      --gold: #d29922;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 16px;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    header h1 { font-size: 2rem; margin-bottom: 6px; }
+    header p { color: var(--muted); font-size: 0.95rem; }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    input, select {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.95rem;
+    }
+    input { flex: 1; min-width: 240px; }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .tab {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      transition: 0.15s;
+    }
+    .tab:hover { border-color: var(--accent); color: var(--text); }
+    .tab.active {
+      background: var(--accent);
+      color: #0d1117;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      word-break: break-word;
+    }
+    .card-title:hover { text-decoration: underline; }
+    .card-desc {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 10px 0 14px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .topics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .topic {
+      background: rgba(88, 166, 255, 0.12);
+      color: var(--accent);
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 12px;
+    }
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      color: var(--muted);
+    }
+    .badge-vel { color: var(--green); font-weight: 600; }
+    .badge-star { color: var(--gold); font-weight: 600; }
+    .empty { text-align: center; color: var(--muted); padding: 40px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🔥 Trending GitHub Marketplace</h1>
+      <p id="updatedText">Loading live trending repositories...</p>
+    </header>
+
+    <div class="controls">
+      <input type="text" id="searchInput" placeholder="Search repos, descriptions, or topics..." />
+      <select id="langFilter">
+        <option value="ALL">All Languages</option>
+      </select>
+      <select id="sortBy">
+        <option value="velocity">Sort: Star Velocity (⭐/day)</option>
+        <option value="stars">Sort: Total Stars</option>
+        <option value="forks">Sort: Most Forks</option>
+      </select>
+    </div>
+
+    <div class="tabs" id="categoryTabs"></div>
+    <div class="grid" id="repoGrid"></div>
+  </div>
+
+  <script>
+    let allCategories = {};
+    let activeCategory = "";
+
+    async function init() {
+      try {
+        const res = await fetch("data/trending.json?t=" + Date.now());
+        const json = await res.json();
+        allCategories = json.categories || json;
+        document.getElementById("updatedText").textContent =
+          "Auto-updated every 6 hours • Last sync: " + (json.updated_at || "Recently");
+
+        const keys = Object.keys(allCategories);
+        activeCategory = keys[0] || "";
+        buildTabs(keys);
+        populateLanguages();
+        renderCards();
+      } catch (e) {
+        document.getElementById("repoGrid").innerHTML =
+          '<div class="empty">Run the GitHub Action workflow once to populate trending data.</div>';
+      }
+    }
+
+    function buildTabs(keys) {
+      const container = document.getElementById("categoryTabs");
+      container.innerHTML = "";
+      keys.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.className = "tab" + (cat === activeCategory ? " active" : "");
+        btn.textContent = cat;
+        btn.onclick = () => {
+          activeCategory = cat;
+          document.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
+          btn.classList.add("active");
+          populateLanguages();
+          renderCards();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function populateLanguages() {
+      const repos = allCategories[activeCategory] || [];
+      const langs = new Set(repos.map((r) => r.language).filter(Boolean));
+      const select = document.getElementById("langFilter");
+      select.innerHTML = '<option value="ALL">All Languages</option>';
+      Array.from(langs).sort().forEach((l) => {
+        const opt = document.createElement("option");
+        opt.value = l;
+        opt.textContent = l;
+        select.appendChild(opt);
+      });
+    }
+
+    function renderCards() {
+      const query = document.getElementById("searchInput").value.toLowerCase();
+      const lang = document.getElementById("langFilter").value;
+      const sort = document.getElementById("sortBy").value;
+      let repos = [...(allCategories[activeCategory] || [])];
+
+      if (lang !== "ALL") {
+        repos = repos.filter((r) => r.language === lang);
+      }
+      if (query) {
+        repos = repos.filter((r) =>
+          (r.full_name || "").toLowerCase().includes(query) ||
+          (r.description || "").toLowerCase().includes(query) ||
+          (r.topics || []).some((t) => t.toLowerCase().includes(query))
+        );
+      }
+
+      repos.sort((a, b) => {
+        if (sort === "stars") return b.stargazers_count - a.stargazers_count;
+        if (sort === "forks") return b.forks_count - a.forks_count;
+        return (b.stars_per_day || 0) - (a.stars_per_day || 0);
+      });
+
+      const grid = document.getElementById("repoGrid");
+      if (!repos.length) {
+        grid.innerHTML = '<div class="empty">No matching repositories found.</div>';
+        return;
+      }
+
+      grid.innerHTML = repos.map((r) => {
+        const topics = (r.topics || []).slice(0, 4).map((t) => `<span class="topic">${t}</span>`).join("");
+        const delta = r.star_delta > 0 ? ` (+${r.star_delta})` : "";
+        return `
+          <div class="card">
+            <div>
+              <a class="card-title" href="${r.html_url}" target="_blank" rel="noopener">${r.full_name}</a>
+              <p class="card-desc">${r.description || "No description provided."}</p>
+              <div class="topics">${topics}</div>
+            </div>
+            <div class="meta">
+              <span>${r.language || "General"}</span>
+              <span class="badge-vel">⚡ ${r.stars_per_day || 0}/day${delta}</span>
+              <span class="badge-star">⭐ ${r.stargazers_count.toLocaleString()}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("searchInput").addEventListener("input", renderCards);
+    document.getElementById("langFilter").addEventListener("change", renderCards);
+    document.getElementById("sortBy").addEventListener("change", renderCards);
+
+    init();
+  </script>
+</body>
+</html>
