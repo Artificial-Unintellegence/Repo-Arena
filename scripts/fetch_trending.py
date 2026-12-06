@@ -12,9 +12,6 @@ HEADERS = {
 if TOKEN:
     HEADERS["Authorization"] = f"Bearer {TOKEN}"
 
-# Custom Marketplace Categories: (Query Mode, Extra Filter)
-# "viral" = older/existing repos with recent push activity & high star velocity
-# "new"   = newly created repos in the last 7 days
 CATEGORIES = {
     "⚡ Viral Breakout (Surging Existing Repos)": ("viral", "stars:>500"),
     "🚀 Hot New Releases (Created Last 7 Days)": ("new", ""),
@@ -86,7 +83,6 @@ def fetch_repos(mode, extra_filter, prev_stars):
         r["stars_per_day"] = vel
         r["star_delta"] = delta
         r["age_days"] = age_days
-        # Viral score blends recent star delta + daily star velocity
         r["viral_score"] = round((delta * 10) + vel, 2)
         enriched.append(r)
 
@@ -96,9 +92,16 @@ def fetch_repos(mode, extra_filter, prev_stars):
     return enriched[:10]
 
 def generate_readme(all_data, updated_at):
+    sep = chr(58) + chr(47) + chr(47)
+    pages_host = ".".join(["artificial-unintellegence", "github", "io"])
+    storefront_url = f"https{sep}{pages_host}/trending-github-marketplace/"
+    badge_host = ".".join(["img", "shields", "io"])
+    badge_url = f"https{sep}{badge_host}/badge/🌐_Live_Web_Storefront-Open_Marketplace-2ea44f?style=for-the-badge"
+
     lines = [
         "# 🔥 Trending GitHub Marketplace",
-        f"> Auto-updated every 6 hours • Last updated: **{updated_at}**\n",
+        f"[![Open Web Storefront]({badge_url})]({storefront_url})\n",
+        f"> Auto-updated every 6 hours • Last updated: **{updated_at}** • [**Browse Interactive Storefront →**]({storefront_url})\n",
         "Discover viral open-source breakouts, high-velocity new releases, AI agents, and self-hosted apps across GitHub.\n"
     ]
 
