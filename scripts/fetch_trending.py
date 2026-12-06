@@ -17,8 +17,14 @@ CATEGORIES = {
 def fetch_repos(topic_query=""):
     since_date = (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y-%m-%d")
     query = f"created:>{since_date} {topic_query}".strip()
-    url = f"https://github.com{query}&sort=stars&order=desc&per_page=10"
-    resp = requests.get(url, headers=HEADERS, timeout=15)
+    api_url = "https://github.com"
+    params = {
+        "q": query,
+        "sort": "stars",
+        "order": "desc",
+        "per_page": 10
+    }
+    resp = requests.get(api_url, headers=HEADERS, params=params, timeout=15)
     resp.raise_for_status()
     return resp.json().get("items", [])
 
