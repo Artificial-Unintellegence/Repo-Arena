@@ -20,7 +20,11 @@ CATEGORIES = {
     "🛡️ Cybersecurity & Privacy": ("viral", "topic:security stars:>200"),
     "🛠️ Developer Tools & CLI": ("viral", "topic:cli stars:>200"),
     "🏠 Self-Hosted Apps": ("viral", "topic:self-hosted stars:>300"),
-    "🌐 Web & Full-Stack Frameworks": ("viral", "topic:web stars:>300")
+    "🌐 Web & Full-Stack Frameworks": ("viral", "topic:web stars:>300"),
+    "🐍 Python & Data Science": ("viral", "language:python topic:machine-learning stars:>300"),
+    "🦀 Rust & Systems Programming": ("viral", "language:rust stars:>300"),
+    "📱 Mobile Apps (Android & iOS)": ("viral", "topic:mobile stars:>200"),
+    "📈 Trading & Quant Finance": ("viral", "topic:trading stars:>100")
 }
 
 def load_previous_stars():
