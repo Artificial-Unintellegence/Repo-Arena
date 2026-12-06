@@ -149,41 +149,25 @@
       padding: 2px 8px;
       border-radius: 12px;
     }
-    .clone-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: #0d1117;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 10px;
-      margin-bottom: 12px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-    .clone-cmd {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .copy-btn {
+    .view-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
       background: #21262d;
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 4px 10px;
-      font-size: 0.78rem;
-      cursor: pointer;
-      white-space: nowrap;
+      border-radius: 8px;
+      padding: 7px 12px;
+      margin-bottom: 12px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      text-decoration: none;
       transition: 0.15s;
     }
-    .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
-    .copy-btn.copied {
-      background: rgba(63, 185, 80, 0.15);
-      border-color: var(--green);
-      color: var(--green);
+    .view-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(88, 166, 255, 0.08);
     }
     .meta {
       display: flex;
@@ -197,6 +181,16 @@
     .badge-vel { color: var(--green); font-weight: 600; }
     .badge-star { color: var(--gold); font-weight: 600; }
     .empty { text-align: center; color: var(--muted); padding: 40px; }
+    footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -222,6 +216,11 @@
 
     <div class="tabs" id="categoryTabs"></div>
     <div class="grid" id="repoGrid"></div>
+
+    <footer>
+      <p><strong>Copyright &copy; 2026 Artificial-Unintellegence. All Rights Reserved.</strong></p>
+      <p>Unauthorized copying, modification, redistribution, or reuse of this site, code, or assets is strictly prohibited. <a id="licenseLink" href="#" target="_blank" rel="noopener">View Proprietary License</a></p>
+    </footer>
   </div>
   <script>
     let allCategories = {};
@@ -234,31 +233,16 @@
       return node;
     }
 
-    function buildCloneCmd(fullName) {
+    function setLicenseHref() {
       const sep = String.fromCharCode(58, 47, 47);
-      return "git clone https" + sep + "github.com/" + fullName + ".git";
-    }
-
-    async function copyClone(btn, cmd) {
-      try {
-        await navigator.clipboard.writeText(cmd);
-      } catch (e) {
-        const tmp = document.createElement("textarea");
-        tmp.value = cmd;
-        document.body.appendChild(tmp);
-        tmp.select();
-        document.execCommand("copy");
-        document.body.removeChild(tmp);
+      const link = document.getElementById("licenseLink");
+      if (link) {
+        link.href = "https" + sep + "https://github.com";
       }
-      btn.textContent = "Copied!";
-      btn.classList.add("copied");
-      setTimeout(function() {
-        btn.textContent = "Copy";
-        btn.classList.remove("copied");
-      }, 1800);
     }
 
     async function init() {
+      setLicenseHref();
       try {
         const res = await fetch("data/trending.json?t=" + Date.now());
         const json = await res.json();
@@ -364,15 +348,11 @@
         card.appendChild(top);
 
         const bottom = el("div");
-        const cloneBar = el("div", "clone-bar");
-        const cmd = buildCloneCmd(r.full_name);
-        const cmdSpan = el("span", "clone-cmd", cmd);
-        cmdSpan.title = cmd;
-        const copyBtn = el("button", "copy-btn", "Copy");
-        copyBtn.onclick = function() { copyClone(copyBtn, cmd); };
-        cloneBar.appendChild(cmdSpan);
-        cloneBar.appendChild(copyBtn);
-        bottom.appendChild(cloneBar);
+        const viewBtn = el("a", "view-btn", "View Repository on GitHub");
+        viewBtn.href = r.html_url;
+        viewBtn.target = "_blank";
+        viewBtn.rel = "noopener";
+        bottom.appendChild(viewBtn);
 
         const meta = el("div", "meta");
         const delta = r.star_delta > 0 ? " (+" + r.star_delta + ")" : "";
