@@ -1,0 +1,36 @@
+name: Auto-Update Trending Marketplace
+
+on:
+  schedule:
+    - cron: '0 */6 * * *' # Runs automatically every 6 hours
+  workflow_dispatch:       # Lets you trigger an update manually anytime
+
+permissions:
+  contents: write
+
+jobs:
+  update-marketplace:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Fetch trending repositories
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/fetch_trending.py
+
+      - name: Commit and push updated README
+        run: |
+          git config --local user.email "github-actions[bot]@https://github.com"
+          git config --local user.name "github-actions[bot]"
+          git add README.md data/trending.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: update trending repositories" && git push)
