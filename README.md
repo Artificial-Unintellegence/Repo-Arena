@@ -3,7 +3,7 @@
 # 🏆 Repo Arena — Live 6-Hour Top 10 GitHub Leaderboard
 [![Open Web Arena](https://img.shields.io/badge/🌐_Live_Web_Arena-Open_Leaderboard-2ea44f?style=for-the-badge)](https://artificial-unintellegence.github.io/Repo-Arena/)
 
-> 🔥 **Live 6-Hour Leaderboard Race:** Every **6 hours**, the **Top 10 repositories** in each category are refreshed automatically! Watch projects battle in real time for the #1 spot • Last updated: **2026-12-17 04:29 UTC** • [**Enter Live Web Arena →**](https://artificial-unintellegence.github.io/Repo-Arena/)
+> 🔥 **Live 6-Hour Leaderboard Race:** Every **6 hours**, the **Top 10 repositories** in each category are refreshed automatically! Watch projects battle in real time for the #1 spot • Last updated: **2026-12-17 12:16 UTC** • [**Enter Live Web Arena →**](https://artificial-unintellegence.github.io/Repo-Arena/)
 
 Discover viral open-source breakouts, high-velocity new releases, AI agents, and self-hosted apps competing for the Top 10 across GitHub.
 
@@ -11,192 +11,192 @@ Discover viral open-source breakouts, high-velocity new releases, AI agents, and
 
 | Rank | Repository | Language | Total Stars | Velocity | Description |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | [**stablyai/orca**](https://github.com/stablyai/orca) | `TypeScript` | ⭐ 189,516 | ⚡ 689.0/day (+949) | Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Gr... |
-| 2 | [**morluto/rea**](https://github.com/morluto/rea) | `TypeScript` | ⭐ 501,991 | ⚡ 2031.1/day (+297) | Reverse engineer anything, Reimagine everything. RE anything from app behavior dow... |
-| 3 | [**Koimsurai/Arke**](https://github.com/Koimsurai/Arke) | `Rust` | ⭐ 16,378 | ⚡ 426.1/day (+236) | A fast, beautiful file explorer for Windows that never makes you wait. Built with ... |
-| 4 | [**tiann/iDroid**](https://github.com/tiann/iDroid) | `C++` | ⭐ 14,849 | ⚡ 1941.0/day | Open an app. You're in iOS. |
-| 5 | [**openclaw/openclaw**](https://github.com/openclaw/openclaw) | `TypeScript` | ⭐ 396,330 | ⚡ 1022.1/day (+21) | The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 |
-| 6 | [**koala73/worldmonitor**](https://github.com/koala73/worldmonitor) | `TypeScript` | ⭐ 95,258 | ⚡ 278.2/day (+65) | Open-source real-time global intelligence dashboard, REST API, and MCP server — li... |
-| 7 | [**BaaRai/ARTEX**](https://github.com/BaaRai/ARTEX) | `Go` | ⭐ 44,233 | ⚡ 638.3/day | ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evid... |
-| 8 | [**garrytan/gstack**](https://github.com/garrytan/gstack) | `TypeScript` | ⭐ 144,457 | ⚡ 515.4/day | Ship agent-written code you can trust: review, QA, a destructive-command guard and... |
-| 9 | [**multica-ai/multica**](https://github.com/multica-ai/multica) | `Go` | ⭐ 60,705 | ⚡ 179.9/day | The team workspace for coding agents. Connect Antigravity, Claude Code, Codex, and... |
-| 10 | [**jesdga95/basalt**](https://github.com/jesdga95/basalt) | `C++` | ⭐ 7,765 | ⚡ 109.0/day | Local inference engine optimized for NVIDIA Blackwell |
+| 1 | [**stablyai/orca**](https://github.com/stablyai/orca) | `TypeScript` | ⭐ 190,806 | ⚡ 692.9/day (+1290) | Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Gr... |
+| 2 | [**morluto/rea**](https://github.com/morluto/rea) | `TypeScript` | ⭐ 502,389 | ⚡ 2030.1/day (+398) | Reverse engineer anything, Reimagine everything. RE anything from app behavior dow... |
+| 3 | [**pingdotgg/t3code**](https://github.com/pingdotgg/t3code) | `TypeScript` | ⭐ 103,463 | ⚡ 332.1/day (+336) | The best way to control Claude Code, Codex and more from any computer or phone |
+| 4 | [**anomalyco/opencode**](https://github.com/anomalyco/opencode) | `Rust` | ⭐ 233,731 | ⚡ 392.4/day (+105) | The open source coding agent. |
+| 5 | [**anomalyco/rune**](https://github.com/anomalyco/rune) | `Rust` | ⭐ 10,973 | ⚡ 195.0/day (+68) | Rune: Native UI framework |
+| 6 | [**multica-ai/multica**](https://github.com/multica-ai/multica) | `Go` | ⭐ 60,764 | ⚡ 179.9/day (+59) | The team workspace for coding agents. Connect Antigravity, Claude Code, Codex, and... |
+| 7 | [**langfuse/langfuse**](https://github.com/langfuse/langfuse) | `TypeScript` | ⭐ 38,745 | ⚡ 29.6/day (+20) | 🪢 Open source AI engineering platform: AI Gateway, agent observability, evals, and... |
+| 8 | [**THU-MAIC/OpenMAIC**](https://github.com/THU-MAIC/OpenMAIC) | `TypeScript` | ⭐ 47,703 | ⚡ 169.7/day | Open Multi-Agent Interactive Classroom — Get an immersive, multi-agent learning ex... |
+| 9 | [**paperless-ngx/paperless-ngx**](https://github.com/paperless-ngx/paperless-ngx) | `Python` | ⭐ 49,399 | ⚡ 27.9/day (+13) | A community-supported supercharged document management system: scan, index and arc... |
+| 10 | [**openbot-hub/openbot**](https://github.com/openbot-hub/openbot) | `TypeScript` | ⭐ 17,592 | ⚡ 138.9/day | OpenBot — Run a team of AI agents on your computer. Bring Codex, Claude Code, Gemi... |
 
 
 ## 🚀 Hot New Releases (Created Last 7 Days)
 
 | Rank | Repository | Language | Total Stars | Velocity | Description |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | [**walidboulanouar/freefall**](https://github.com/walidboulanouar/freefall) | `Python` | ⭐ 19,996 | ⚡ 9153.4/day (+2539) | The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen ... |
-| 2 | [**saadkamal/opensky**](https://github.com/saadkamal/opensky) | `JavaScript` | ⭐ 3,317 | ⚡ 1471.4/day (+769) | The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. C... |
-| 3 | [**ACE-Music/ACE-Music-V1-Flash**](https://github.com/ACE-Music/ACE-Music-V1-Flash) | `Python` | ⭐ 3,221 | ⚡ 536.4/day (+317) | ACE Music V1 Flash: text to whole songs on your own computer, streamed faster than... |
-| 4 | [**anomalyco/blood**](https://github.com/anomalyco/blood) | `General` | ⭐ 2,279 | ⚡ 444.5/day (+41) | A safe systems programming language with zero unsafe, typed effects, value semanti... |
-| 5 | [**petergpt/cpp-3d-styles**](https://github.com/petergpt/cpp-3d-styles) | `C++` | ⭐ 2,124 | ⚡ 386.3/day (+35) | Explore 630 animation styles and 15 longer films. Find a look, study a shot and ad... |
-| 6 | [**lostfnm/hotd0g**](https://github.com/lostfnm/hotd0g) | `Objective-C` | ⭐ 2,092 | ⚡ 393.8/day (+201) | No description provided. |
-| 7 | [**lymvista/DeskDive**](https://github.com/lymvista/DeskDive) | `Rust` | ⭐ 1,347 | ⚡ 756.6/day | Open-source 16 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. <... |
-| 8 | [**huami1314/Facet**](https://github.com/huami1314/Facet) | `Swift` | ⭐ 1,177 | ⚡ 250.3/day | iOS Wallet card face, status bar & system customization utility (iOS 16.0–27.3 RC) |
-| 9 | [**51bodila/awesome-chatgpt-trading**](https://github.com/51bodila/awesome-chatgpt-trading) | `Python` | ⭐ 1,153 | ⚡ 217.9/day | Two paths in one repo: learn quant trading from zero, or trade now with a team of ... |
-| 10 | [**ShintoKosei/Opusetta**](https://github.com/ShintoKosei/Opusetta) | `Kotlin` | ⭐ 1,036 | ⚡ 198.0/day | LSPosed (API 102) Device Region & Environment Guard Module for Android |
+| 1 | [**walidboulanouar/freefall**](https://github.com/walidboulanouar/freefall) | `Python` | ⭐ 22,923 | ⚡ 9135.7/day (+2927) | The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen ... |
+| 2 | [**saadkamal/opensky**](https://github.com/saadkamal/opensky) | `JavaScript` | ⭐ 4,115 | ⚡ 1595.6/day (+798) | The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. C... |
+| 3 | [**ACE-Music/ACE-Music-V1-Flash**](https://github.com/ACE-Music/ACE-Music-V1-Flash) | `Python` | ⭐ 3,678 | ⚡ 581.1/day (+457) | ACE Music V1 Flash: text to whole songs on your own computer, streamed faster than... |
+| 4 | [**anomalyco/blood**](https://github.com/anomalyco/blood) | `General` | ⭐ 2,311 | ⚡ 423.9/day (+32) | A safe systems programming language with zero unsafe, typed effects, value semanti... |
+| 5 | [**lostfnm/hotd0g**](https://github.com/lostfnm/hotd0g) | `Objective-C` | ⭐ 2,251 | ⚡ 399.3/day (+159) | No description provided. |
+| 6 | [**petergpt/cpp-3d-styles**](https://github.com/petergpt/cpp-3d-styles) | `C++` | ⭐ 2,160 | ⚡ 370.9/day (+36) | Explore 630 animation styles and 15 longer films. Find a look, study a shot and ad... |
+| 7 | [**lymvista/DeskDive**](https://github.com/lymvista/DeskDive) | `Rust` | ⭐ 1,801 | ⚡ 855.7/day (+454) | Open-source ~17 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. ... |
+| 8 | [**azakhary/humanoit**](https://github.com/azakhary/humanoit) | `JavaScript` | ⭐ 1,247 | ⚡ 678.3/day | Open-source 3D character editor for body and face sculpting, strand-based hair gro... |
+| 9 | [**huami1314/Facet**](https://github.com/huami1314/Facet) | `Swift` | ⭐ 1,224 | ⚡ 243.5/day (+47) | iOS Wallet card face, status bar & system customization utility (iOS 16.0–27.3 RC) |
+| 10 | [**51bodila/awesome-chatgpt-trading**](https://github.com/51bodila/awesome-chatgpt-trading) | `Python` | ⭐ 1,156 | ⚡ 205.9/day (+3) | Two paths in one repo: learn quant trading from zero, or trade now with a team of ... |
 
 
 ## 🤖 AI, Agents & Automation
 
 | Rank | Repository | Language | Total Stars | Velocity | Description |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | [**heygen-com/hyperframes**](https://github.com/heygen-com/hyperframes) | `TypeScript` | ⭐ 108,842 | ⚡ 385.8/day (+468) | Open-source AI video editor: edit your own footage, or create and remake any video... |
-| 2 | [**morluto/rea**](https://github.com/morluto/rea) | `TypeScript` | ⭐ 501,991 | ⚡ 2031.1/day (+297) | Reverse engineer anything, Reimagine everything. RE anything from app behavior dow... |
-| 3 | [**pingdotgg/t3code**](https://github.com/pingdotgg/t3code) | `TypeScript` | ⭐ 103,127 | ⚡ 331.4/day (+293) | The best way to control Claude Code, Codex and more from any computer or phone |
-| 4 | [**NousResearch/hermes-agent**](https://github.com/NousResearch/hermes-agent) | `Python` | ⭐ 273,606 | ⚡ 534.1/day (+100) | The agent that grows with you |
-| 5 | [**openclaw/openclaw**](https://github.com/openclaw/openclaw) | `TypeScript` | ⭐ 396,330 | ⚡ 1022.1/day (+21) | The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 |
-| 6 | [**koala73/worldmonitor**](https://github.com/koala73/worldmonitor) | `TypeScript` | ⭐ 95,258 | ⚡ 278.2/day (+65) | Open-source real-time global intelligence dashboard, REST API, and MCP server — li... |
-| 7 | [**BaaRai/ARTEX**](https://github.com/BaaRai/ARTEX) | `Go` | ⭐ 44,233 | ⚡ 638.3/day | ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evid... |
-| 8 | [**debpalash/VoiceStudio**](https://github.com/debpalash/VoiceStudio) | `Python` | ⭐ 129,135 | ⚡ 513.9/day | VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning... |
-| 9 | [**pbakaus/impeccable**](https://github.com/pbakaus/impeccable) | `Rust` | ⭐ 127,408 | ⚡ 321.6/day | The design vocabulary for your coding agent. Steer with polish and bolder, review ... |
-| 10 | [**omnigent-ai/omnigent**](https://github.com/omnigent-ai/omnigent) | `Python` | ⭐ 11,825 | ⚡ 62.7/day (+9) | Omnigent is an open-source AI agent framework and meta-harness: orchestrate Claude... |
+| 1 | [**morluto/rea**](https://github.com/morluto/rea) | `TypeScript` | ⭐ 502,389 | ⚡ 2030.1/day (+398) | Reverse engineer anything, Reimagine everything. RE anything from app behavior dow... |
+| 2 | [**heygen-com/hyperframes**](https://github.com/heygen-com/hyperframes) | `TypeScript` | ⭐ 109,385 | ⚡ 387.3/day (+543) | Open-source AI video editor: edit your own footage, or create and remake any video... |
+| 3 | [**pingdotgg/t3code**](https://github.com/pingdotgg/t3code) | `TypeScript` | ⭐ 103,463 | ⚡ 332.1/day (+336) | The best way to control Claude Code, Codex and more from any computer or phone |
+| 4 | [**NousResearch/hermes-agent**](https://github.com/NousResearch/hermes-agent) | `Python` | ⭐ 273,752 | ⚡ 534.1/day (+146) | The agent that grows with you |
+| 5 | [**openclaw/openclaw**](https://github.com/openclaw/openclaw) | `TypeScript` | ⭐ 396,347 | ⚡ 1021.3/day (+17) | The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 |
+| 6 | [**unslothai/unsloth**](https://github.com/unslothai/unsloth) | `Python` | ⭐ 84,423 | ⚡ 75.8/day (+25) | Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSe... |
+| 7 | [**hypit-ai/hypit**](https://github.com/hypit-ai/hypit) | `TypeScript` | ⭐ 33,126 | ⚡ 235.4/day | Clone any viral video with AI agents. Not just a script, the whole workflow: swap ... |
+| 8 | [**code-yeongyu/oh-my-openagent**](https://github.com/code-yeongyu/oh-my-openagent) | `TypeScript` | ⭐ 71,565 | ⚡ 188.6/day | OmO: Just type "mass ulw" keyword with your prompt. Now you are the master of grap... |
+| 9 | [**Gradiated/grad**](https://github.com/Gradiated/grad) | `Python` | ⭐ 1,355 | ⚡ 66.0/day (+12) | Open-source post-training stack for developers. Train, evaluate and ship task-spec... |
+| 10 | [**paperless-ngx/paperless-ngx**](https://github.com/paperless-ngx/paperless-ngx) | `Python` | ⭐ 49,399 | ⚡ 27.9/day (+13) | A community-supported supercharged document management system: scan, index and arc... |
 
 
 ## 🧠 Local LLMs & Open-Source Models
 
 | Rank | Repository | Language | Total Stars | Velocity | Description |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | [**NousResearch/hermes-agent**](https://github.com/NousResearch/hermes-agent) | `Python` | ⭐ 273,606 | ⚡ 534.1/day (+100) | The agent that grows with you |
-| 2 | [**paperclipai/paperclip**](https://github.com/paperclipai/paperclip) | `TypeScript` | ⭐ 122,479 | ⚡ 423.0/day (+77) | The open-source app everyone uses to manage agents at work |
-| 3 | [**BaaRai/ARTEX**](https://github.com/BaaRai/ARTEX) | `Go` | ⭐ 44,233 | ⚡ 638.3/day | ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evid... |
-| 4 | [**vllm-project/vllm**](https://github.com/vllm-project/vllm) | `Python` | ⭐ 98,981 | ⚡ 70.4/day (+20) | A high-throughput and memory-efficient inference and serving engine for LLMs |
-| 5 | [**omnigent-ai/omnigent**](https://github.com/omnigent-ai/omnigent) | `Python` | ⭐ 11,825 | ⚡ 62.7/day (+9) | Omnigent is an open-source AI agent framework and meta-harness: orchestrate Claude... |
-| 6 | [**langgenius/dify**](https://github.com/langgenius/dify) | `Python` | ⭐ 163,189 | ⚡ 121.3/day | Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one... |
-| 7 | [**makecindy/cindy**](https://github.com/makecindy/cindy) | `TypeScript` | ⭐ 11,275 | ⚡ 76.5/day | Consider it done. The open-source AI agent that works out of the box · 想到，就能做到。开源、... |
-| 8 | [**unslothai/unsloth**](https://github.com/unslothai/unsloth) | `Python` | ⭐ 84,398 | ⚡ 75.8/day | Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSe... |
-| 9 | [**QwenLM/qwen-code**](https://github.com/QwenLM/qwen-code) | `TypeScript` | ⭐ 31,427 | ⚡ 58.3/day | An open-source AI coding agent that lives in your terminal. |
-| 10 | [**openai/openai-agents-python**](https://github.com/openai/openai-agents-python) | `Python` | ⭐ 31,314 | ⚡ 48.5/day | A lightweight, powerful framework for multi-agent workflows |
+| 1 | [**NousResearch/hermes-agent**](https://github.com/NousResearch/hermes-agent) | `Python` | ⭐ 273,752 | ⚡ 534.1/day (+146) | The agent that grows with you |
+| 2 | [**paperclipai/paperclip**](https://github.com/paperclipai/paperclip) | `TypeScript` | ⭐ 122,571 | ⚡ 422.8/day (+92) | The open-source app everyone uses to manage agents at work |
+| 3 | [**ccch1mneyyy/dsh-Go**](https://github.com/ccch1mneyyy/dsh-Go) | `Dart` | ⭐ 60,678 | ⚡ 1141.2/day | dsh-go — DeepSeek Harness 装进口袋：手机本机运行，也能遥控你的电脑。 |
+| 4 | [**unslothai/unsloth**](https://github.com/unslothai/unsloth) | `Python` | ⭐ 84,423 | ⚡ 75.8/day (+25) | Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSe... |
+| 5 | [**langfuse/langfuse**](https://github.com/langfuse/langfuse) | `TypeScript` | ⭐ 38,745 | ⚡ 29.6/day (+20) | 🪢 Open source AI engineering platform: AI Gateway, agent observability, evals, and... |
+| 6 | [**Gradiated/grad**](https://github.com/Gradiated/grad) | `Python` | ⭐ 1,355 | ⚡ 66.0/day (+12) | Open-source post-training stack for developers. Train, evaluate and ship task-spec... |
+| 7 | [**paperless-ngx/paperless-ngx**](https://github.com/paperless-ngx/paperless-ngx) | `Python` | ⭐ 49,399 | ⚡ 27.9/day (+13) | A community-supported supercharged document management system: scan, index and arc... |
+| 8 | [**QwenLM/qwen-code**](https://github.com/QwenLM/qwen-code) | `TypeScript` | ⭐ 31,434 | ⚡ 58.3/day (+7) | An open-source AI coding agent that lives in your terminal. |
+| 9 | [**gogoymh/ontology-anything**](https://github.com/gogoymh/ontology-anything) | `Rust` | ⭐ 1,140 | ⚡ 100.3/day | Turn any data (text, PDF, Office, HWP, images, audio, video) into a verified, sche... |
+| 10 | [**hesreallyhim/awesome-claude-code**](https://github.com/hesreallyhim/awesome-claude-code) | `Python` | ⭐ 60,199 | ⚡ 99.2/day | A hand-picked collection of the finest of resources for the most awesome of agents... |
 
 
 ## 🛡️ Cybersecurity & Privacy
 
 | Rank | Repository | Language | Total Stars | Velocity | Description |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | [**morluto/rea**](https://github.com/morluto/rea) | `TypeScript` | ⭐ 501,991 | ⚡ 2031.1/day (+297) | Reverse engineer anything, Reimagine everything. RE anything from app behavior dow... |
-| 2 | [**BaaRai/ARTEX**](https://github.com/BaaRai/ARTEX) | `Go` | ⭐ 44,233 | ⚡ 638.3/day | ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evid... |
-| 3 | [**Infisical/infisical**](https://github.com/Infisical/infisical) | `TypeScript` | ⭐ 34,220 | ⚡ 21.5/day (+9) | Infisical is the open-source platform for securing secrets, certificates, access, ... |
-| 4 | [**openai/codex-security**](https://github.com/openai/codex-security) | `TypeScript` | ⭐ 14,772 | ⚡ 94.5/day (+1) | OpenAI's Codex Security CLI and TypeScript SDK for finding, validating, and fixing... |
-| 5 | [**Aenvo/MuseLink**](https://github.com/Aenvo/MuseLink) | `Rust` | ⭐ 764 | ⚡ 33.2/day | MuseLink securely connects Muse to Windows, Linux & macOS via Muse's official cust... |
-| 6 | [**sresarehumantoo/ARTEX-CC**](https://github.com/sresarehumantoo/ARTEX-CC) | `Go` | ⭐ 606 | ⚡ 23.7/day | Autonomous penetration testing platform for Claude Code. 71 MCP tools, dual-graph ... |
-| 7 | [**hashgraph-online/hol-guard**](https://github.com/hashgraph-online/hol-guard) | `Rust` | ⭐ 1,154 | ⚡ 4.4/day (+1) | Save up to 70% on your token spend and secure your AI Agent with an open-source an... |
-| 8 | [**ImranR98/Obtainium**](https://github.com/ImranR98/Obtainium) | `Dart` | ⭐ 22,699 | ⚡ 14.3/day | Get Android app updates straight from the source. |
-| 9 | [**goauthentik/authentik**](https://github.com/goauthentik/authentik) | `Python` | ⭐ 26,691 | ⚡ 10.5/day | The authentication glue you need. |
-| 10 | [**zizmorcore/zizmor**](https://github.com/zizmorcore/zizmor) | `Rust` | ⭐ 7,337 | ⚡ 8.6/day | Static analysis for GitHub Actions (and more) |
+| 1 | [**morluto/rea**](https://github.com/morluto/rea) | `TypeScript` | ⭐ 502,389 | ⚡ 2030.1/day (+398) | Reverse engineer anything, Reimagine everything. RE anything from app behavior dow... |
+| 2 | [**Infisical/infisical**](https://github.com/Infisical/infisical) | `TypeScript` | ⭐ 34,231 | ⚡ 21.5/day (+11) | Infisical is the open-source platform for securing secrets, certificates, access, ... |
+| 3 | [**open-web-security/open-suite**](https://github.com/open-web-security/open-suite) | `Java` | ⭐ 2,735 | ⚡ 46.1/day | Free and open-source web security testing suite: intercepting proxy, Repeater, Int... |
+| 4 | [**aquasecurity/trivy**](https://github.com/aquasecurity/trivy) | `Go` | ⭐ 40,674 | ⚡ 14.5/day | Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, ... |
+| 5 | [**hashgraph-online/hol-guard**](https://github.com/hashgraph-online/hol-guard) | `Rust` | ⭐ 1,155 | ⚡ 4.4/day (+1) | Save up to 70% on your token spend and secure your AI Agent with an open-source an... |
+| 6 | [**secfoo-com/secfoo**](https://github.com/secfoo-com/secfoo) | `Python` | ⭐ 1,115 | ⚡ 9.6/day | The open-source cybersecurity digital worker: an AI security engineer for develope... |
+| 7 | [**cilium/cilium**](https://github.com/cilium/cilium) | `Go` | ⭐ 26,025 | ⚡ 6.5/day | eBPF-based Networking, Security, and Observability |
+| 8 | [**oceanbase/powercontext**](https://github.com/oceanbase/powercontext) | `Python` | ⭐ 2,332 | ⚡ 5.8/day | A powerful context manager for AI agents and harnesses, Saving tokens(25% ~ 90%), ... |
+| 9 | [**radareorg/radare2**](https://github.com/radareorg/radare2) | `C` | ⭐ 25,661 | ⚡ 4.9/day | UNIX-like reverse engineering framework and command-line toolset |
+| 10 | [**wazuh/wazuh**](https://github.com/wazuh/wazuh) | `C++` | ⭐ 18,278 | ⚡ 4.4/day | Wazuh - The Open Source Security Platform. Unified XDR and SIEM protection for end... |
 
 
 ## 🛠️ Developer Tools & CLI
 
 | Rank | Repository | Language | Total Stars | Velocity | Description |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | [**morluto/rea**](https://github.com/morluto/rea) | `TypeScript` | ⭐ 501,991 | ⚡ 2031.1/day (+297) | Reverse engineer anything, Reimagine everything. RE anything from app behavior dow... |
-| 2 | [**manaflow-ai/cmux**](https://github.com/manaflow-ai/cmux) | `Swift` | ⭐ 29,221 | ⚡ 90.5/day (+9) | Open source Ghostty-based macOS terminal with vertical tabs and notifications for ... |
-| 3 | [**t8y2/dbx**](https://github.com/t8y2/dbx) | `Rust` | ⭐ 33,627 | ⚡ 144.9/day | lightweight cross-platform database client for 100+ databases, including MySQL, Po... |
-| 4 | [**genspark-ai/genoffice**](https://github.com/genspark-ai/genoffice) | `TypeScript` | ⭐ 15,172 | ⚡ 109.3/day | Free, open-source AI Office suite: Docs, Sheets, Slides, PDF, Markdown and HTML ed... |
-| 5 | [**superdesigndev/treg**](https://github.com/superdesigndev/treg) | `Python` | ⭐ 11,011 | ⚡ 71.2/day | OpenRouter for agent tools. Join community here: https://discord.gg/6mQYYfFMAn |
-| 6 | [**davila7/claude-code-templates**](https://github.com/davila7/claude-code-templates) | `Python` | ⭐ 35,069 | ⚡ 66.0/day | Open-source registry and CLI for Claude Code components: agents, commands, skills,... |
-| 7 | [**1jehuang/jcode**](https://github.com/1jehuang/jcode) | `Rust` | ⭐ 22,656 | ⚡ 65.5/day | High performance coding agent harness written in Rust, built for heavy multi-agent... |
-| 8 | [**QwenLM/qwen-code**](https://github.com/QwenLM/qwen-code) | `TypeScript` | ⭐ 31,427 | ⚡ 58.3/day | An open-source AI coding agent that lives in your terminal. |
-| 9 | [**tw93/Pake**](https://github.com/tw93/Pake) | `Rust` | ⭐ 64,522 | ⚡ 42.3/day | Turn any website into a lightweight desktop app with one command, on macOS, Window... |
-| 10 | [**ParadevAI/Paradev**](https://github.com/ParadevAI/Paradev) | `TypeScript` | ⭐ 17,493 | ⚡ 41.5/day | Paradev is an open-source Codex App and Conductor alternative. Orchestrate an army... |
+| 1 | [**morluto/rea**](https://github.com/morluto/rea) | `TypeScript` | ⭐ 502,389 | ⚡ 2030.1/day (+398) | Reverse engineer anything, Reimagine everything. RE anything from app behavior dow... |
+| 2 | [**t8y2/dbx**](https://github.com/t8y2/dbx) | `Rust` | ⭐ 33,739 | ⚡ 145.2/day (+112) | lightweight cross-platform database client for 100+ databases, including MySQL, Po... |
+| 3 | [**superdesigndev/treg**](https://github.com/superdesigndev/treg) | `Python` | ⭐ 11,027 | ⚡ 71.2/day (+16) | OpenRouter for agent tools. Join community here: https://discord.gg/6mQYYfFMAn |
+| 4 | [**manaflow-ai/cmux**](https://github.com/manaflow-ai/cmux) | `Swift` | ⭐ 29,231 | ⚡ 90.5/day (+10) | Open source Ghostty-based macOS terminal with vertical tabs and notifications for ... |
+| 5 | [**ParadevAI/Paradev**](https://github.com/ParadevAI/Paradev) | `TypeScript` | ⭐ 17,506 | ⚡ 41.5/day (+13) | Paradev is an open-source Codex App and Conductor alternative. Orchestrate an army... |
+| 6 | [**1jehuang/jcode**](https://github.com/1jehuang/jcode) | `Rust` | ⭐ 22,663 | ⚡ 65.5/day (+7) | High performance coding agent harness written in Rust, built for heavy multi-agent... |
+| 7 | [**QwenLM/qwen-code**](https://github.com/QwenLM/qwen-code) | `TypeScript` | ⭐ 31,434 | ⚡ 58.3/day (+7) | An open-source AI coding agent that lives in your terminal. |
+| 8 | [**OpenHands/OpenHands**](https://github.com/OpenHands/OpenHands) | `TypeScript` | ⭐ 95,753 | ⚡ 94.9/day | 🙌 OpenHands: AI-Driven Development |
+| 9 | [**n8n-io/n8n**](https://github.com/n8n-io/n8n) | `TypeScript` | ⭐ 214,424 | ⚡ 78.4/day | Fair-code workflow automation platform with native AI capabilities. Combine visual... |
+| 10 | [**coleam00/Archon**](https://github.com/coleam00/Archon) | `TypeScript` | ⭐ 24,133 | ⚡ 35.6/day | The first open-source harness builder for AI coding. Make AI coding deterministic ... |
 
 
 ## 🏠 Self-Hosted Apps
 
 | Rank | Repository | Language | Total Stars | Velocity | Description |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | [**LewisOrton/tailremote**](https://github.com/LewisOrton/tailremote) | `C` | ⭐ 9,124 | ⚡ 620.4/day | The fastest remote desktop. 0.5 MB native host (macOS · Windows · Omarchy), ultra-... |
-| 2 | [**milind-soni/OpenMausBot**](https://github.com/milind-soni/OpenMausBot) | `TypeScript` | ⭐ 32,605 | ⚡ 255.9/day (+25) | Open-source Grok Bot alternative with a virtual machine that bots can use |
-| 3 | [**Stirling-Tools/Stirling-PDF**](https://github.com/Stirling-Tools/Stirling-PDF) | `TypeScript` | ⭐ 99,034 | ⚡ 69.8/day (+14) | #1 PDF Application on GitHub that lets you edit PDFs on any device anywhere |
-| 4 | [**langfuse/langfuse**](https://github.com/langfuse/langfuse) | `TypeScript` | ⭐ 38,725 | ⚡ 29.6/day (+14) | 🪢 Open source AI engineering platform: AI Gateway, agent observability, evals, and... |
-| 5 | [**HKUDS/nanobot**](https://github.com/HKUDS/nanobot) | `Python` | ⭐ 50,809 | ⚡ 159.3/day | Your lightweight open-source personal agent. |
-| 6 | [**appwrite/appwrite**](https://github.com/appwrite/appwrite) | `TypeScript` | ⭐ 58,977 | ⚡ 21.0/day (+10) | The open-source cloud for agents & devs. Including Auth, Databases, Storage, Funct... |
-| 7 | [**unslothai/unsloth**](https://github.com/unslothai/unsloth) | `Python` | ⭐ 84,398 | ⚡ 75.8/day | Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSe... |
-| 8 | [**immich-app/immich**](https://github.com/immich-app/immich) | `TypeScript` | ⭐ 121,650 | ⚡ 68.4/day | High performance self-hosted photo and video management solution. |
-| 9 | [**HyunSeob/droidpod**](https://github.com/HyunSeob/droidpod) | `Java` | ⭐ 470 | ⚡ 66.6/day | Give your AI agent a real phone. Turn a spare Android into a remote MCP server — o... |
-| 10 | [**mirabase/mirabase**](https://github.com/mirabase/mirabase) | `TypeScript` | ⭐ 405 | ⚡ 41.4/day | Agentic Dropbox. Files in, memory out: people and AI agents share files, knowledge... |
+| 1 | [**HKUDS/nanobot**](https://github.com/HKUDS/nanobot) | `Python` | ⭐ 50,828 | ⚡ 159.2/day (+19) | Your lightweight open-source personal agent. |
+| 2 | [**HyunSeob/droidpod**](https://github.com/HyunSeob/droidpod) | `Java` | ⭐ 497 | ⚡ 67.3/day (+27) | Give your AI agent a real phone. Turn a spare Android into a remote MCP server — o... |
+| 3 | [**Stirling-Tools/Stirling-PDF**](https://github.com/Stirling-Tools/Stirling-PDF) | `TypeScript` | ⭐ 99,060 | ⚡ 69.8/day (+26) | #1 PDF Application on GitHub that lets you edit PDFs on any device anywhere |
+| 4 | [**unslothai/unsloth**](https://github.com/unslothai/unsloth) | `Python` | ⭐ 84,423 | ⚡ 75.8/day (+25) | Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSe... |
+| 5 | [**langfuse/langfuse**](https://github.com/langfuse/langfuse) | `TypeScript` | ⭐ 38,745 | ⚡ 29.6/day (+20) | 🪢 Open source AI engineering platform: AI Gateway, agent observability, evals, and... |
+| 6 | [**mdiri-ai/SoduWork**](https://github.com/mdiri-ai/SoduWork) | `JavaScript` | ⭐ 10,480 | ⚡ 212.2/day | The AI-native engine for teams and their agents. Multi-harness, multi-agent, self-... |
+| 7 | [**elie222/rakazo**](https://github.com/elie222/rakazo) | `TypeScript` | ⭐ 12,012 | ⚡ 95.2/day | Open-source Grok Bot alternative. Choose your own model and sandbox. |
+| 8 | [**n8n-io/nod**](https://github.com/n8n-io/nod) | `TypeScript` | ⭐ 7,659 | ⚡ 92.3/day | Open source personal agent with its own computer. It chases invoices, preps your c... |
+| 9 | [**n8n-io/n8n**](https://github.com/n8n-io/n8n) | `TypeScript` | ⭐ 214,424 | ⚡ 78.4/day | Fair-code workflow automation platform with native AI capabilities. Combine visual... |
+| 10 | [**agentes-chat/agentes-chat**](https://github.com/agentes-chat/agentes-chat) | `TypeScript` | ⭐ 2,355 | ⚡ 61.2/day | Open-source, self-hosted Slack alternative where your team and AI agents work toge... |
 
 
 ## 🌐 Web & Full-Stack Frameworks
 
 | Rank | Repository | Language | Total Stars | Velocity | Description |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | [**expo/exact**](https://github.com/expo/exact) | `Rust` | ⭐ 6,295 | ⚡ 139.5/day (+12) | Agent Native, Rust based, high performance way to build apps on web, iOS, macOS, A... |
-| 2 | [**microsoft/playwright**](https://github.com/microsoft/playwright) | `TypeScript` | ⭐ 102,700 | ⚡ 39.7/day (+20) | Playwright is a framework for Web Testing and Automation. It allows testing Chromi... |
-| 3 | [**e2e-inc/e2e**](https://github.com/e2e-inc/e2e) | `TypeScript` | ⭐ 15,169 | ⚡ 102.6/day (+7) | e2e (e2e.com) is an open source testing framework for web, mobile and desktop. Use... |
-| 4 | [**twentyhq/twenty**](https://github.com/twentyhq/twenty) | `TypeScript` | ⭐ 62,332 | ⚡ 42.2/day (+10) | The open alternative to Salesforce, designed for AI. |
-| 5 | [**flutter/flutter**](https://github.com/flutter/flutter) | `Dart` | ⭐ 181,647 | ⚡ 42.2/day (+8) | Flutter makes it easy and fast to build beautiful apps for mobile and beyond |
-| 6 | [**appwrite/appwrite**](https://github.com/appwrite/appwrite) | `TypeScript` | ⭐ 58,977 | ⚡ 21.0/day (+10) | The open-source cloud for agents & devs. Including Auth, Databases, Storage, Funct... |
-| 7 | [**servo/servo**](https://github.com/servo/servo) | `Rust` | ⭐ 38,944 | ⚡ 7.2/day (+8) | Servo aims to empower developers with a lightweight, high-performance alternative ... |
-| 8 | [**margelo/nitro-ui**](https://github.com/margelo/nitro-ui) | `TypeScript` | ⭐ 1,855 | ⚡ 20.3/day (+2) | Build native iOS and Android apps with React and TypeScript. |
-| 9 | [**expo/expo**](https://github.com/expo/expo) | `TypeScript` | ⭐ 54,135 | ⚡ 14.3/day (+1) | An open-source framework for making universal native apps with React. Expo runs on... |
-| 10 | [**biomejs/biome**](https://github.com/biomejs/biome) | `Rust` | ⭐ 26,380 | ⚡ 21.3/day | A toolchain for web projects, aimed to provide functionalities to maintain them. B... |
+| 1 | [**microsoft/playwright**](https://github.com/microsoft/playwright) | `TypeScript` | ⭐ 102,735 | ⚡ 39.7/day (+35) | Playwright is a framework for Web Testing and Automation. It allows testing Chromi... |
+| 2 | [**twentyhq/twenty**](https://github.com/twentyhq/twenty) | `TypeScript` | ⭐ 62,351 | ⚡ 42.2/day (+19) | The open alternative to Salesforce, designed for AI. |
+| 3 | [**e2e-inc/e2e**](https://github.com/e2e-inc/e2e) | `TypeScript` | ⭐ 15,181 | ⚡ 102.5/day (+12) | e2e (e2e.com) is an open source testing framework for web, mobile and desktop. Use... |
+| 4 | [**appwrite/appwrite**](https://github.com/appwrite/appwrite) | `TypeScript` | ⭐ 58,996 | ⚡ 21.0/day (+19) | The open-source cloud for agents & devs. Including Auth, Databases, Storage, Funct... |
+| 5 | [**expo/exact**](https://github.com/expo/exact) | `Rust` | ⭐ 6,301 | ⚡ 138.6/day (+6) | Agent Native, Rust based, high performance way to build apps on web, iOS, macOS, A... |
+| 6 | [**flutter/flutter**](https://github.com/flutter/flutter) | `Dart` | ⭐ 181,657 | ⚡ 42.2/day (+10) | Flutter makes it easy and fast to build beautiful apps for mobile and beyond |
+| 7 | [**servo/servo**](https://github.com/servo/servo) | `Rust` | ⭐ 38,953 | ⚡ 7.2/day (+9) | Servo aims to empower developers with a lightweight, high-performance alternative ... |
+| 8 | [**margelo/nitro-ui**](https://github.com/margelo/nitro-ui) | `TypeScript` | ⭐ 1,859 | ⚡ 20.3/day (+4) | Build native iOS and Android apps with React and TypeScript. |
+| 9 | [**puppeteer/puppeteer**](https://github.com/puppeteer/puppeteer) | `TypeScript` | ⭐ 95,959 | ⚡ 27.3/day | JavaScript API for Chrome and Firefox |
+| 10 | [**ghostfolio/ghostfolio**](https://github.com/ghostfolio/ghostfolio) | `TypeScript` | ⭐ 9,872 | ⚡ 4.8/day (+1) | Open Source Wealth Management Software. Angular + NestJS + Prisma + Nx + TypeScript 🤍 |
 
 
 ## 🐍 Python & Data Science
 
 | Rank | Repository | Language | Total Stars | Velocity | Description |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | [**Gradiated/grad**](https://github.com/Gradiated/grad) | `Python` | ⭐ 1,343 | ⚡ 66.4/day (+45) | Open-source post-training stack for developers. Train, evaluate and ship task-spec... |
-| 2 | [**ultralytics/ultralytics**](https://github.com/ultralytics/ultralytics) | `Python` | ⭐ 64,320 | ⚡ 41.3/day (+13) | Ultralytics YOLO27, YOLO26, YOLO11, YOLOv8 — object detection, instance segmentati... |
-| 3 | [**pytorch/pytorch**](https://github.com/pytorch/pytorch) | `Python` | ⭐ 106,058 | ⚡ 28.1/day (+11) | Tensors and Dynamic neural networks in Python with strong GPU acceleration |
-| 4 | [**huggingface/transformers**](https://github.com/huggingface/transformers) | `Python` | ⭐ 169,922 | ⚡ 57.2/day (+8) | 🤗 Transformers: the model-definition framework for state-of-the-art machine learni... |
-| 5 | [**harvard-edge/cs249r_book**](https://github.com/harvard-edge/cs249r_book) | `Python` | ⭐ 30,504 | ⚡ 25.5/day (+1) | Machine Learning Systems: Foundations, Scaling, Agentic AI, and Physical AI (Vols ... |
-| 6 | [**ray-project/ray**](https://github.com/ray-project/ray) | `Python` | ⭐ 44,547 | ⚡ 12.0/day (+2) | Ray is an AI compute engine. Ray consists of a core distributed runtime and a set ... |
-| 7 | [**marimo-team/marimo**](https://github.com/marimo-team/marimo) | `Python` | ⭐ 24,002 | ⚡ 19.7/day (+1) | A reactive notebook for Python — run reproducible experiments, query with SQL, exe... |
-| 8 | [**mlflow/mlflow**](https://github.com/mlflow/mlflow) | `Python` | ⭐ 29,256 | ⚡ 9.4/day (+2) | The open source AI engineering platform for agents, LLMs, and ML models. MLflow en... |
-| 9 | [**paperless-ngx/paperless-ngx**](https://github.com/paperless-ngx/paperless-ngx) | `Python` | ⭐ 49,386 | ⚡ 27.9/day | A community-supported supercharged document management system: scan, index and arc... |
-| 10 | [**streamlit/streamlit**](https://github.com/streamlit/streamlit) | `Python` | ⭐ 46,800 | ⚡ 17.5/day (+1) | Streamlit — The agent-native framework for data apps and dashboards. |
+| 1 | [**huggingface/transformers**](https://github.com/huggingface/transformers) | `Python` | ⭐ 169,945 | ⚡ 57.2/day (+23) | 🤗 Transformers: the model-definition framework for state-of-the-art machine learni... |
+| 2 | [**Gradiated/grad**](https://github.com/Gradiated/grad) | `Python` | ⭐ 1,355 | ⚡ 66.0/day (+12) | Open-source post-training stack for developers. Train, evaluate and ship task-spec... |
+| 3 | [**ultralytics/ultralytics**](https://github.com/ultralytics/ultralytics) | `Python` | ⭐ 64,333 | ⚡ 41.3/day (+13) | Ultralytics YOLO27, YOLO26, YOLO11, YOLOv8 — object detection, instance segmentati... |
+| 4 | [**pytorch/pytorch**](https://github.com/pytorch/pytorch) | `Python` | ⭐ 106,071 | ⚡ 28.1/day (+13) | Tensors and Dynamic neural networks in Python with strong GPU acceleration |
+| 5 | [**paperless-ngx/paperless-ngx**](https://github.com/paperless-ngx/paperless-ngx) | `Python` | ⭐ 49,399 | ⚡ 27.9/day (+13) | A community-supported supercharged document management system: scan, index and arc... |
+| 6 | [**streamlit/streamlit**](https://github.com/streamlit/streamlit) | `Python` | ⭐ 46,806 | ⚡ 17.5/day (+6) | Streamlit — The agent-native framework for data apps and dashboards. |
+| 7 | [**mlflow/mlflow**](https://github.com/mlflow/mlflow) | `Python` | ⭐ 29,262 | ⚡ 9.4/day (+6) | The open source AI engineering platform for agents, LLMs, and ML models. MLflow en... |
+| 8 | [**roboflow/supervision**](https://github.com/roboflow/supervision) | `Python` | ⭐ 52,071 | ⚡ 35.2/day | We write your reusable computer vision tools. 💜 |
+| 9 | [**tonyzedginidze/awesome-opensource-ai**](https://github.com/tonyzedginidze/awesome-opensource-ai) | `Python` | ⭐ 5,120 | ⚡ 19.1/day | Curated list of the best truly open-source AI projects, models, tools, and infrast... |
+| 10 | [**Xin-YuXiao/Awesome-AI-for-Astronomy**](https://github.com/Xin-YuXiao/Awesome-AI-for-Astronomy) | `Python` | ⭐ 437 | ⚡ 12.0/day | A curated list of papers for AI in Astronomy & Astrophysics. |
 
 
 ## 🦀 Rust & Systems Programming
 
 | Rank | Repository | Language | Total Stars | Velocity | Description |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | [**Koimsurai/Arke**](https://github.com/Koimsurai/Arke) | `Rust` | ⭐ 16,379 | ⚡ 426.1/day (+237) | A fast, beautiful file explorer for Windows that never makes you wait. Built with ... |
-| 2 | [**anomalyco/opencode**](https://github.com/anomalyco/opencode) | `Rust` | ⭐ 233,626 | ⚡ 392.4/day (+43) | The open source coding agent. |
-| 3 | [**lymvista/DeskDive**](https://github.com/lymvista/DeskDive) | `Rust` | ⭐ 1,347 | ⚡ 756.5/day | Open-source 16 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. <... |
-| 4 | [**ultraworkers/claw-code**](https://github.com/ultraworkers/claw-code) | `Rust` | ⭐ 194,411 | ⚡ 745.4/day | An agent-managed museum exhibit, built in Rust with Gajae-Code / LazyCodex — devel... |
-| 5 | [**anomalyco/rune**](https://github.com/anomalyco/rune) | `Rust` | ⭐ 10,905 | ⚡ 194.9/day (+26) | Rune: Native UI framework |
-| 6 | [**tangency-labs/solidcraft**](https://github.com/tangency-labs/solidcraft) | `Rust` | ⭐ 21,925 | ⚡ 311.4/day | SolidCraft: an open-source parametric 3D CAD application built in pure Rust. Deskt... |
-| 7 | [**storytold/pdfcraft**](https://github.com/storytold/pdfcraft) | `Rust` | ⭐ 23,690 | ⚡ 305.2/day | PdfCraft: An open-source PDF reader and editor written from scratch in pure Rust |
-| 8 | [**t8y2/dbx**](https://github.com/t8y2/dbx) | `Rust` | ⭐ 33,627 | ⚡ 144.9/day | lightweight cross-platform database client for 100+ databases, including MySQL, Po... |
-| 9 | [**zheznanohana/nekodrop**](https://github.com/zheznanohana/nekodrop) | `Rust` | ⭐ 4,154 | ⚡ 137.6/day | 用笔记本自带无线网卡在 Windows 上原生收发 AirDrop（Intel、Realtek RTL8852CE、MediaTek MT7902），Wi-Fi 照... |
-| 10 | [**storytold/cadcraft**](https://github.com/storytold/cadcraft) | `Rust` | ⭐ 9,080 | ⚡ 128.0/day | CADCraft: computer-aided design and drafting — an open-source, clean-room CAD appl... |
+| 1 | [**anomalyco/opencode**](https://github.com/anomalyco/opencode) | `Rust` | ⭐ 233,731 | ⚡ 392.4/day (+105) | The open source coding agent. |
+| 2 | [**anomalyco/rune**](https://github.com/anomalyco/rune) | `Rust` | ⭐ 10,973 | ⚡ 195.0/day (+68) | Rune: Native UI framework |
+| 3 | [**tangency-labs/solidcraft**](https://github.com/tangency-labs/solidcraft) | `Rust` | ⭐ 21,975 | ⚡ 310.7/day (+50) | SolidCraft: an open-source parametric 3D CAD application built in pure Rust. Deskt... |
+| 4 | [**ultraworkers/claw-code**](https://github.com/ultraworkers/claw-code) | `Rust` | ⭐ 194,390 | ⚡ 744.4/day | An agent-managed museum exhibit, built in Rust with Gajae-Code / LazyCodex — devel... |
+| 5 | [**Ray-lea/Argus**](https://github.com/Ray-lea/Argus) | `Rust` | ⭐ 23,812 | ⚡ 360.8/day | 现代 Windows 任务管理器 · A modern task manager for Windows, built with Rust and GPUI Kit. |
+| 6 | [**openai/codex**](https://github.com/openai/codex) | `Rust` | ⭐ 138,896 | ⚡ 226.5/day | Coding agent that runs in your terminal |
+| 7 | [**lexmount/moli**](https://github.com/lexmount/moli) | `Rust` | ⭐ 25,224 | ⚡ 195.6/day | Best headless browser for AI agents. Lite, Fast, High-Compatibility. Built in Rust |
+| 8 | [**anomalyco/baku**](https://github.com/anomalyco/baku) | `Rust` | ⭐ 974 | ⚡ 109.5/day | Agent-first headless Blender: warm daemon, CLI + MCP, the bpy API in JavaScript (P... |
+| 9 | [**pollen-robotics/microduck**](https://github.com/pollen-robotics/microduck) | `Rust` | ⭐ 14,527 | ⚡ 102.9/day | A Tiny biped duck robot 🦆 |
+| 10 | [**jamesondh/chimera-vocal-synth**](https://github.com/jamesondh/chimera-vocal-synth) | `Rust` | ⭐ 4,214 | ⚡ 101.0/day | the ultimate vocal synthesizer - sing, speak, beatbox, and more |
 
 
 ## 📱 Mobile Apps (Android & iOS)
 
 | Rank | Repository | Language | Total Stars | Velocity | Description |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | [**getpaseo/paseo**](https://github.com/getpaseo/paseo) | `TypeScript` | ⭐ 28,271 | ⚡ 65.8/day (+29) | Orchestrate multiple coding agents from desktop and mobile |
-| 2 | [**e2e-inc/e2e**](https://github.com/e2e-inc/e2e) | `TypeScript` | ⭐ 15,169 | ⚡ 102.6/day (+7) | e2e (e2e.com) is an open source testing framework for web, mobile and desktop. Use... |
-| 3 | [**OrchestratorInc/agent-orchestrator**](https://github.com/OrchestratorInc/agent-orchestrator) | `TypeScript` | ⭐ 15,937 | ⚡ 51.9/day (+11) | Plan, run and supervise fleets of agents from task to merged PR. Desktop (macOS, W... |
-| 4 | [**tarpetos/mimvox**](https://github.com/tarpetos/mimvox) | `Python` | ⭐ 2,528 | ⚡ 73.2/day (+8) | Clone your own voice on your own computer: speak any text in 70 languages and dub ... |
-| 5 | [**flutter/flutter**](https://github.com/flutter/flutter) | `Dart` | ⭐ 181,647 | ⚡ 42.2/day (+8) | Flutter makes it easy and fast to build beautiful apps for mobile and beyond |
-| 6 | [**callstack/agent-device**](https://github.com/callstack/agent-device) | `TypeScript` | ⭐ 5,785 | ⚡ 18.1/day (+5) | Open source device layer for AI coding agents: a CLI, MCP server, and typed Node.j... |
-| 7 | [**ovis-sh/ovis**](https://github.com/ovis-sh/ovis) | `TypeScript` | ⭐ 2,425 | ⚡ 26.8/day (+2) | Your coding agents, on desktop, phone and browser. Chat with Claude Code, Codex an... |
-| 8 | [**tauri-apps/tauri**](https://github.com/tauri-apps/tauri) | `Rust` | ⭐ 113,731 | ⚡ 41.9/day | Build smaller, faster, and more secure desktop and mobile applications with a web ... |
-| 9 | [**margelo/nitro-ui**](https://github.com/margelo/nitro-ui) | `TypeScript` | ⭐ 1,855 | ⚡ 20.3/day (+2) | Build native iOS and Android apps with React and TypeScript. |
-| 10 | [**react/react-native**](https://github.com/react/react-native) | `C++` | ⭐ 127,142 | ⚡ 29.2/day | A framework for building native applications using React |
+| 1 | [**getpaseo/paseo**](https://github.com/getpaseo/paseo) | `TypeScript` | ⭐ 28,297 | ⚡ 65.8/day (+26) | Orchestrate multiple coding agents from desktop and mobile |
+| 2 | [**tauri-apps/tauri**](https://github.com/tauri-apps/tauri) | `Rust` | ⭐ 113,750 | ⚡ 41.9/day (+19) | Build smaller, faster, and more secure desktop and mobile applications with a web ... |
+| 3 | [**e2e-inc/e2e**](https://github.com/e2e-inc/e2e) | `TypeScript` | ⭐ 15,181 | ⚡ 102.5/day (+12) | e2e (e2e.com) is an open source testing framework for web, mobile and desktop. Use... |
+| 4 | [**OrchestratorInc/agent-orchestrator**](https://github.com/OrchestratorInc/agent-orchestrator) | `TypeScript` | ⭐ 15,950 | ⚡ 51.9/day (+13) | Plan, run and supervise fleets of agents from task to merged PR. Desktop (macOS, W... |
+| 5 | [**flutter/flutter**](https://github.com/flutter/flutter) | `Dart` | ⭐ 181,657 | ⚡ 42.2/day (+10) | Flutter makes it easy and fast to build beautiful apps for mobile and beyond |
+| 6 | [**callstack/agent-device**](https://github.com/callstack/agent-device) | `TypeScript` | ⭐ 5,790 | ⚡ 18.1/day (+5) | Open source device layer for AI coding agents: a CLI, MCP server, and typed Node.j... |
+| 7 | [**margelo/nitro-ui**](https://github.com/margelo/nitro-ui) | `TypeScript` | ⭐ 1,859 | ⚡ 20.3/day (+4) | Build native iOS and Android apps with React and TypeScript. |
+| 8 | [**react/react-native**](https://github.com/react/react-native) | `C++` | ⭐ 127,145 | ⚡ 29.2/day (+3) | A framework for building native applications using React |
+| 9 | [**ovis-sh/ovis**](https://github.com/ovis-sh/ovis) | `TypeScript` | ⭐ 2,426 | ⚡ 26.7/day (+1) | Your coding agents, on desktop, phone and browser. Chat with Claude Code, Codex an... |
+| 10 | [**WNLUO/dsh-mobile-plugin**](https://github.com/WNLUO/dsh-mobile-plugin) | `JavaScript` | ⭐ 989 | ⚡ 14.7/day | AI-HUB for DeepSeek Harness: iOS/Android client with mobile API (/api/mobile/v1), ... |
 
 
 ## 📈 Trading & Quant Finance
 
 | Rank | Repository | Language | Total Stars | Velocity | Description |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | [**HKUDS/Vibe-Trading**](https://github.com/HKUDS/Vibe-Trading) | `Python` | ⭐ 40,145 | ⚡ 154.5/day (+16) | "Vibe-Trading: Your Personal Trading Agent" |
-| 2 | [**degenview/degenview**](https://github.com/degenview/degenview) | `Rust` | ⭐ 445 | ⚡ 6.6/day (+9) | Open-source TradingView alternative with Pine script support |
-| 3 | [**nautechsystems/nautilus_trader**](https://github.com/nautechsystems/nautilus_trader) | `Rust` | ⭐ 32,388 | ⚡ 10.5/day (+4) | Production-grade Rust-native trading engine with deterministic event-driven archit... |
-| 4 | [**keptaduona/wickline**](https://github.com/keptaduona/wickline) | `JavaScript` | ⭐ 511 | ⚡ 15.1/day (+2) | Free, open-source charting app: live crypto, stocks, forex and futures on any time... |
-| 5 | [**ginlix-ai/LangAlpha**](https://github.com/ginlix-ai/LangAlpha) | `Python` | ⭐ 2,416 | ⚡ 7.3/day (+2) | Claude Code for Financial Market |
-| 6 | [**ccxt/ccxt**](https://github.com/ccxt/ccxt) | `Python` | ⭐ 45,246 | ⚡ 12.9/day (+1) | A unified trading API with more than 100 crypto exchanges and prediction markets i... |
-| 7 | [**LuxAlgo/Vela**](https://github.com/LuxAlgo/Vela) | `TypeScript` | ⭐ 1,737 | ⚡ 11.1/day (+1) | Fast, extensible financial charts for the web. The open-source core of Vela by Lux... |
-| 8 | [**jackson-cmd/zeus-options-terminal**](https://github.com/jackson-cmd/zeus-options-terminal) | `Python` | ⭐ 696 | ⚡ 20.0/day | Self-hosted, all-in-one options trading terminal: live positions & Greeks, P/L and... |
-| 9 | [**QuantConnect/Lean**](https://github.com/QuantConnect/Lean) | `C#` | ⭐ 23,058 | ⚡ 5.2/day (+1) | Lean Algorithmic Trading Engine by QuantConnect (Python, C#) |
-| 10 | [**ghostfolio/ghostfolio**](https://github.com/ghostfolio/ghostfolio) | `TypeScript` | ⭐ 9,871 | ⚡ 4.8/day (+1) | Open Source Wealth Management Software. Angular + NestJS + Prisma + Nx + TypeScript 🤍 |
+| 1 | [**HKUDS/Vibe-Trading**](https://github.com/HKUDS/Vibe-Trading) | `Python` | ⭐ 40,175 | ⚡ 154.5/day (+30) | "Vibe-Trading: Your Personal Trading Agent" |
+| 2 | [**degenview/degenview**](https://github.com/degenview/degenview) | `Rust` | ⭐ 449 | ⚡ 6.6/day (+4) | Open-source TradingView alternative with Pine script support |
+| 3 | [**keptaduona/wickline**](https://github.com/keptaduona/wickline) | `JavaScript` | ⭐ 514 | ⚡ 15.1/day (+3) | Free, open-source charting app: live crypto, stocks, forex and futures on any time... |
+| 4 | [**Fincept-Corporation/FinceptTerminal**](https://github.com/Fincept-Corporation/FinceptTerminal) | `C++` | ⭐ 34,823 | ⚡ 41.5/day | FinceptTerminal is a modern finance application offering advanced market analytics... |
+| 5 | [**nautechsystems/nautilus_trader**](https://github.com/nautechsystems/nautilus_trader) | `Rust` | ⭐ 32,391 | ⚡ 10.5/day (+3) | Production-grade Rust-native trading engine with deterministic event-driven archit... |
+| 6 | [**jackson-cmd/zeus-options-terminal**](https://github.com/jackson-cmd/zeus-options-terminal) | `Python` | ⭐ 698 | ⚡ 19.8/day (+2) | Self-hosted, all-in-one options trading terminal: live positions & Greeks, P/L and... |
+| 7 | [**ginlix-ai/LangAlpha**](https://github.com/ginlix-ai/LangAlpha) | `Python` | ⭐ 2,418 | ⚡ 7.3/day (+2) | Claude Code for Financial Market |
+| 8 | [**QuantConnect/Lean**](https://github.com/QuantConnect/Lean) | `C#` | ⭐ 23,059 | ⚡ 5.2/day (+1) | Lean Algorithmic Trading Engine by QuantConnect (Python, C#) |
+| 9 | [**ghostfolio/ghostfolio**](https://github.com/ghostfolio/ghostfolio) | `TypeScript` | ⭐ 9,872 | ⚡ 4.8/day (+1) | Open Source Wealth Management Software. Angular + NestJS + Prisma + Nx + TypeScript 🤍 |
+| 10 | [**TalyxTerminal/TalyxTerminal**](https://github.com/TalyxTerminal/TalyxTerminal) | `Python` | ⭐ 332 | ⚡ 12.4/day | A local, open financial terminal: charts, quant research and an AI agent, built fr... |
 
 
 ---
